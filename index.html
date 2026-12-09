@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GigaTECH // Zetta Intel Grid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&display=swap">
+<style>
+:root{--void:#07040f;--panel:#0f0a1f;--edge:#2a1f4d;--cy:#19f3ff;--mg:#ff2a8a;--ye:#f5e642;--tx:#d8e6ff;--dim:#7f8bb3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--tx);font:15px/1.5 "Share Tech Mono",ui-monospace,monospace;
+ background-image:linear-gradient(rgba(25,243,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(25,243,255,.04) 1px,transparent 1px);background-size:44px 44px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.22) 2px 3px)}
+header,main{max-width:1100px;margin:0 auto;padding:0 20px}
+header{padding-top:36px}
+h1{font:700 clamp(30px,6vw,60px)/1 "Chakra Petch",sans-serif;margin:0;letter-spacing:.02em;color:var(--cy);text-shadow:2px 0 var(--mg),-2px 0 var(--ye);animation:glitch 7s infinite steps(1)}
+@keyframes glitch{0%,93%,100%{transform:none;text-shadow:2px 0 var(--mg),-2px 0 var(--ye)}94%{transform:translateX(-4px);text-shadow:-6px 0 var(--mg),6px 0 var(--cy)}96%{transform:translateX(5px) skewX(-6deg)}98%{transform:translateX(-2px)}}
+.logo,.wm{display:block;margin-bottom:14px;animation:glitch 7s infinite steps(1)}
+.logo{height:42px;filter:brightness(0) invert(1) drop-shadow(3px 0 0 #ff2a8a) drop-shadow(-3px 0 0 #19f3ff) drop-shadow(0 0 10px rgba(25,243,255,.6))}
+.wm{font:700 34px/1 "Chakra Petch",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:3px 0 var(--mg),-3px 0 var(--cy),0 0 14px rgba(25,243,255,.6);border-bottom:2px solid var(--mg);width:max-content;padding-bottom:6px}
+.wm b{color:var(--cy);text-shadow:3px 0 var(--mg),-3px 0 var(--ye)}
+.wm[hidden],.logo[hidden]{display:none}
+.sub{color:var(--dim);margin:8px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--cy);padding:10px 14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.stat b{display:block;font:700 28px "Chakra Petch",sans-serif;color:var(--cy)}
+.stat:nth-child(even){border-left-color:var(--mg)}.stat:nth-child(even) b{color:var(--mg)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;position:sticky;top:0;background:linear-gradient(var(--void) 80%,transparent);padding:10px 0;z-index:2}
+button,input{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--edge);padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--cy)}button[aria-pressed=true]{background:var(--cy);color:var(--void);border-color:var(--cy)}
+input{flex:1;min-width:160px;cursor:text}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ye);outline-offset:2px}
+.item{display:grid;grid-template-columns:96px 1fr auto;gap:6px 16px;background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--dim);padding:12px 16px;margin-bottom:10px}
+.item.news{border-left-color:var(--cy)}.item.prime{border-left-color:var(--mg)}.item.sub{border-left-color:var(--ye)}
+.item.fresh{box-shadow:0 0 14px rgba(255,42,138,.35)}
+.d{color:var(--dim)}
+.t a{color:var(--tx);text-decoration:none;font:500 17px "Chakra Petch",sans-serif}.t a:hover{color:var(--cy)}
+.meta{grid-column:2;color:var(--dim);font-size:13px}
+.amt{font:700 18px "Chakra Petch",sans-serif;color:var(--ye);text-align:right}
+.tag{display:inline-block;border:1px solid var(--mg);color:var(--mg);padding:0 6px;margin-right:6px;font-size:12px}
+.new{color:var(--void);background:var(--mg);padding:0 6px;font-size:12px;margin-right:6px}
+.empty{border:1px dashed var(--edge);padding:28px;text-align:center;color:var(--dim)}
+@media(max-width:620px){.item{grid-template-columns:1fr}.meta{grid-column:1}.amt{text-align:left}}
+@media(prefers-reduced-motion:reduce){h1,.logo,.wm{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <img class="logo" src="https://www.gigatech.net/assets/images/GT-Word-Logo.png" alt="GigaTECH" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="wm" hidden>GIGA<b>TECH</b></span>
+ <h1>GIGATECH // ZETTA</h1>
+ <p class="sub">Contract awards and news across T4NG2, OASIS+, FAA eFAST, GSA MAS. Prime and sub. <span id="upd"></span></p>
+ <div class="stats">
+  <div class="stat"><b id="s-all">0</b>signals</div>
+  <div class="stat"><b id="s-prime">0</b>prime awards</div>
+  <div class="stat"><b id="s-sub">0</b>subawards</div>
+  <div class="stat"><b id="s-new">0</b>new this week</div>
+ </div>
+</header>
+<main>
+ <div class="bar" id="bar"></div>
+ <div id="feed"></div>
+</main>
+<script>
+const F={kind:"all",veh:"all",q:""};
+const KINDS=[["all","All"],["prime","Prime"],["sub","Sub"],["news","News"]];
+const VEH=["all","T4NG2","OASIS+","FAA eFAST","GSA MAS"];
+let items=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>n==null?"":"$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:0});
+const weekAgo=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+
+function bar(){
+ $("bar").innerHTML=KINDS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${F.kind==k}">${l}</button>`).join("")
+ +VEH.map(v=>`<button data-v="${v}" aria-pressed="${F.veh==v}">${v=="all"?"Any vehicle":v}</button>`).join("")
+ +`<input id="q" placeholder="search agency, title, prime..." value="${esc(F.q)}" aria-label="Search">`;
+ $("bar").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.k)F.kind=b.dataset.k;else F.veh=b.dataset.v;bar();draw()});
+ $("q").oninput=e=>{F.q=e.target.value.toLowerCase();draw()};
+}
+function draw(){
+ const list=items.filter(i=>(F.kind=="all"||i.kind==F.kind)&&(F.veh=="all"||(i.vehicles||[]).includes(F.veh))
+  &&(!F.q||JSON.stringify(i).toLowerCase().includes(F.q)));
+ $("feed").innerHTML=list.length?list.map(i=>`
+  <article class="item ${i.kind}${i.first_seen>=weekAgo?" fresh":""}">
+   <div class="d">${esc(i.date||"")}</div>
+   <div class="t">${i.first_seen>=weekAgo?'<span class="new">NEW</span>':""}<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div>
+   <div class="amt">${money(i.amount)}</div>
+   <div class="meta">${(i.vehicles||[]).map(v=>`<span class="tag">${esc(v)}</span>`).join("")}${esc(i.kind.toUpperCase())} · ${esc(i.entity)}${i.prime?" under "+esc(i.prime):""}${i.agency?" · "+esc(i.agency):""}</div>
+  </article>`).join("")
+ :`<div class="empty">No signals match. Clear filters, or run the update-feed workflow in the Actions tab to fill the grid.</div>`;
+}
+fetch("data/items.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]})).then(d=>{
+ items=d.items||[];
+ $("upd").textContent=d.updated?"Last sync "+d.updated.slice(0,16).replace("T"," ")+" UTC":"No sync yet.";
+ $("s-all").textContent=items.length;
+ $("s-prime").textContent=items.filter(i=>i.kind=="prime").length;
+ $("s-sub").textContent=items.filter(i=>i.kind=="sub").length;
+ $("s-new").textContent=items.filter(i=>i.first_seen>=weekAgo).length;
+ bar();draw();
+});
+</script>
+</body>
+</html>
