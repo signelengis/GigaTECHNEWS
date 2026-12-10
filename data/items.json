@@ -1,1 +1,350 @@
-{"updated":null,"items":[]}
+{
+ "updated": "2026-12-10T13:42:11.264140Z",
+ "items": [
+  {
+   "id": "8845d35e392e",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "VISN4 CODING",
+   "award_id": "36C24427N0229",
+   "agency": "Department of Veterans Affairs",
+   "amount": 747423.0,
+   "date": "2027-01-01",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_AWD_36C24427N0229_3600_36C24427A0014_3600",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "7db679eccea2",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "VISN4 CODING",
+   "award_id": "36C24427A0014",
+   "agency": "Department of Veterans Affairs",
+   "amount": 0.0,
+   "date": "2027-01-01",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_IDV_36C24427A0014_3600",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "960df0ae794d",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "OFF-SITE MEDICAL CODING",
+   "award_id": "36C24627N0387",
+   "agency": "Department of Veterans Affairs",
+   "amount": 46779.0,
+   "date": "2026-12-02",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_AWD_36C24627N0387_3600_36C24627A0010_3600",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "292354a35e47",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "OFF-SITE MEDICAL CODING",
+   "award_id": "36C24627A0010",
+   "agency": "Department of Veterans Affairs",
+   "amount": 0.0,
+   "date": "2026-12-01",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_IDV_36C24627A0010_3600",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "42e14bc8e616",
+   "kind": "prime",
+   "entity": "GIGATECH XE LLC",
+   "title": "OFF-SITE MEDICAL CODING",
+   "award_id": "36C24627A0009",
+   "agency": "Department of Veterans Affairs",
+   "amount": 0.0,
+   "date": "2026-12-01",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_IDV_36C24627A0009_3600",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "ee374fea3ead",
+   "kind": "news",
+   "entity": "GigaTECH",
+   "title": "GigaTECH beats out three to win VA VISN4 coding services BPA - OrangeSlices AI",
+   "agency": "OrangeSlices AI",
+   "date": "2026-12-01",
+   "vehicles": [],
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR1dMMi1WVFl6dWE2ejJxWnBVT0czWEsyWFpzZFRJZmNKQVdFQ1BlRlMwUGV0aFZRaEMxRGpuWGpRZVd2X2pzUmowV0VTZ0VaUERFLWE4MUlnOVpZWThVNnJBQ2VfZ0prR2V6cVNmbnNkYjdyVGhoMnNENURQWTYtRlg1QXQ4QlhfNjZ1S0pB?oc=5",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "db03440436af",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "FEDERAL SUPPLY SCHEDULE CONTRACT",
+   "award_id": "47QTCA25D00EF",
+   "agency": "General Services Administration",
+   "amount": 0.0,
+   "date": "2025-08-28",
+   "vehicles": [
+    "GSA MAS"
+   ],
+   "url": "https://www.usaspending.gov/award/CONT_IDV_47QTCA25D00EF_4732",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "8d7e8c294a5d",
+   "kind": "prime",
+   "entity": "ZETTA SOLUTIONS, LLC",
+   "title": "ONE ACQUISITION SOLUTION FOR INTEGRATED SERVICES PLUS (OASIS+) SERVICE-DISABLED VETERAN-OWNED SMALL BUSINESS MULTIPLE AGENCY CONTRACT (MAC)",
+   "award_id": "47QRCA25DV076",
+   "agency": "General Services Administration",
+   "amount": 2500.0,
+   "date": "2025-04-16",
+   "vehicles": [
+    "OASIS+"
+   ],
+   "url": "https://www.usaspending.gov/award/CONT_IDV_47QRCA25DV076_4732",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "7dd0cde53454",
+   "kind": "prime",
+   "entity": "ZETTA SOLUTIONS, LLC",
+   "title": "ONE ACQUISITION SOLUTION FOR INTEGRATED SERVICES PLUS (OASIS+) SMALL BUSINESS MULTIPLE AGENCY CONTRACT (MAC)",
+   "award_id": "47QRCA25DSE96",
+   "agency": "General Services Administration",
+   "amount": 2500.0,
+   "date": "2025-04-15",
+   "vehicles": [
+    "OASIS+"
+   ],
+   "url": "https://www.usaspending.gov/award/CONT_IDV_47QRCA25DSE96_4732",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "f7999d82602b",
+   "kind": "sub",
+   "entity": "GIGATECH LLC",
+   "title": "SUBJECT MATTER EXPERTISE TO ASSIST SIERRA7 IN THE ON-TIME PERFORMANCE OF THE PERFORMANCE WORK STATEMENT DELIVERABLES DETAILED WITHIN SIERRA7'S AWARDED PRIME CONTRACT AND SUBSEQUENT TASK ORDER.",
+   "award_id": "36C10B24N10140049",
+   "agency": "Department of Veterans Affairs",
+   "amount": 419503.2,
+   "date": "2024-05-28",
+   "prime": "SIERRA 7, INC.",
+   "vehicles": [
+    "T4NG2"
+   ],
+   "url": "https://www.usaspending.gov/search",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "0f10661769f7",
+   "kind": "prime",
+   "entity": "ZETTA SOLUTIONS, LLC",
+   "title": "TRANSFORMATION TWENTY-ONE TOTAL TECHNOLOGY NEXT GENERATION TWO (T4NG2) INITIAL TASK ORDER",
+   "award_id": "36C10B24N00190001",
+   "agency": "Department of Veterans Affairs",
+   "amount": 1000.0,
+   "date": "2023-11-01",
+   "vehicles": [
+    "T4NG2"
+   ],
+   "url": "https://www.usaspending.gov/award/CONT_AWD_36C10B24N00190001_3600_36C10B24D0019_3600",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "98a90b248c12",
+   "kind": "prime",
+   "entity": "ZETTA SOLUTIONS, LLC",
+   "title": "TRANSFORMATION TWENTY-ONE TOTAL TECHNOLOGY NEXT GENERATION TWO (T4NG2) BASIC CONTRACT",
+   "award_id": "36C10B24D0019",
+   "agency": "Department of Veterans Affairs",
+   "amount": 0.0,
+   "date": "2023-10-31",
+   "vehicles": [
+    "T4NG2"
+   ],
+   "url": "https://www.usaspending.gov/award/CONT_IDV_36C10B24D0019_3600",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "32b80f3ffb8c",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "EFAST GIGATECH, LLC BPA AWARD",
+   "award_id": "693KA922A00003",
+   "agency": "Department of Transportation",
+   "amount": 0.0,
+   "date": "2022-02-03",
+   "vehicles": [
+    "FAA eFAST"
+   ],
+   "url": "https://www.usaspending.gov/award/CONT_IDV_693KA922A00003_6920",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "e60fbb5fe7d3",
+   "kind": "sub",
+   "entity": "GIGATECH LLC",
+   "title": "USSASOC G6 COMMANDER'S OFFICE",
+   "award_id": "H9240420F0133",
+   "agency": "Department of Defense",
+   "amount": 99324.5,
+   "date": "2020-09-03",
+   "prime": "JACOBS TECHNOLOGY INC.",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/search",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "a71fb141d4d1",
+   "kind": "sub",
+   "entity": "GIGATECH LLC",
+   "title": "MATERIAL AND SERVICES",
+   "award_id": "H9240419F0235",
+   "agency": "Department of Defense",
+   "amount": 144213.87,
+   "date": "2019-10-02",
+   "prime": "JACOBS TECHNOLOGY INC.",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/search",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "299ceb327974",
+   "kind": "sub",
+   "entity": "GIGATECH LLC",
+   "title": "USASOC CONFERENCE SYSTEMS",
+   "award_id": "H9240419F0247",
+   "agency": "Department of Defense",
+   "amount": 404828.05,
+   "date": "2019-09-30",
+   "prime": "JACOBS TECHNOLOGY INC.",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/search",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "ee7fbe1a3450",
+   "kind": "sub",
+   "entity": "GIGATECH LLC",
+   "title": "VTC SYSTEM AT NSWC LITTLE CREEK ST4 JOC REFRESH BLDG. 3842",
+   "award_id": "H9240419F0247",
+   "agency": "Department of Defense",
+   "amount": 61596.64,
+   "date": "2019-08-28",
+   "prime": "JACOBS TECHNOLOGY INC.",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/search",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "53de2de76867",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "CONFERENCE ROOM UPGRADE",
+   "award_id": "36C25719P0788",
+   "agency": "Department of Veterans Affairs",
+   "amount": 41640.86,
+   "date": "2019-05-03",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_AWD_36C25719P0788_3600_-NONE-_-NONE-",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "f3d6c1b54a57",
+   "kind": "sub",
+   "entity": "GIGATECH LLC",
+   "title": "VTC REBUILD G3 CONFERENCE ROOM",
+   "award_id": "H9240419F0136",
+   "agency": "Department of Defense",
+   "amount": 44795.66,
+   "date": "2019-04-23",
+   "prime": "JACOBS TECHNOLOGY INC.",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/search",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "73888c25d54f",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "PN 80773 A/V SYSTEM- AUDIO/VISUAL SYSTEM-",
+   "award_id": "W912PM19C0014",
+   "agency": "Department of Defense",
+   "amount": 553757.04,
+   "date": "2019-03-24",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W912PM19C0014_9700_-NONE-_-NONE-",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "14af95840817",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "VTC TRAVERSAL LICENSES",
+   "award_id": "N0018919P0156",
+   "agency": "Department of Defense",
+   "amount": 37595.0,
+   "date": "2018-12-31",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_AWD_N0018919P0156_9700_-NONE-_-NONE-",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "47d65a67b7be",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "ACCELL DIRECTRAK PR# 75-006H-19",
+   "award_id": "N0017319P0182",
+   "agency": "Department of Defense",
+   "amount": 60959.22,
+   "date": "2018-12-10",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_AWD_N0017319P0182_9700_-NONE-_-NONE-",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "9f003824bb7e",
+   "kind": "sub",
+   "entity": "GIGATECH LLC",
+   "title": "SUBCONTRACTOR - TRAVEL",
+   "award_id": "0092",
+   "agency": "Department of Defense",
+   "amount": 446496.0,
+   "date": "2018-10-10",
+   "prime": "L-3 NATIONAL SECURITY SOLUTIONS, INC.",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/search",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "7f92c2e73217",
+   "kind": "sub",
+   "entity": "GIGATECH LLC",
+   "title": "OTHER COMPUTER RELATED SERVICES",
+   "award_id": "0095",
+   "agency": "Department of Defense",
+   "amount": 98636.61,
+   "date": "2017-12-15",
+   "prime": "CACI NSS, LLC",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/search",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "3b655acbc8a5",
+   "kind": "prime",
+   "entity": "GIGATECH LLC",
+   "title": "CISCO VTC EQUIPMENT",
+   "award_id": "HQ003416P0199",
+   "agency": "Department of Defense",
+   "amount": 494778.32,
+   "date": "2016-09-26",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/award/CONT_AWD_HQ003416P0199_9700_-NONE-_-NONE-",
+   "first_seen": "2026-12-10"
+  }
+ ]
+}
