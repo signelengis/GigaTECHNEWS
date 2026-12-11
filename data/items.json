@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:51:48.819933+00:00",
+ "updated": "2026-12-11T18:55:13.392963+00:00",
  "items": [
   {
    "id": "8845d35e392e",
@@ -39,6 +39,17 @@
    "first_seen": "2026-12-11"
   },
   {
+   "id": "28f10f77fc8f",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Why File: An Agency-Level Protest",
+   "agency": "SmallGovCon",
+   "date": "2026-12-10",
+   "vehicles": [],
+   "url": "https://smallgovcon.com/why-file/why-file-an-agency-level-protest/",
+   "first_seen": "2026-12-11"
+  },
+  {
    "id": "585f37504929",
    "kind": "cmmc",
    "entity": "",
@@ -61,6 +72,17 @@
    "first_seen": "2026-12-11"
   },
   {
+   "id": "74402546bf8b",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Common Misconceptions: I Need an MPA, ASAP!\u00a0",
+   "agency": "SmallGovCon",
+   "date": "2026-12-03",
+   "vehicles": [],
+   "url": "https://smallgovcon.com/common-misconceptions/common-misconceptions-i-need-an-mpa-asap/",
+   "first_seen": "2026-12-11"
+  },
+  {
    "id": "960df0ae794d",
    "kind": "prime",
    "entity": "GIGATECH LLC",
@@ -72,6 +94,17 @@
    "vehicles": [],
    "url": "https://www.usaspending.gov/award/CONT_AWD_36C24627N0387_3600_36C24627A0010_3600",
    "first_seen": "2026-12-10"
+  },
+  {
+   "id": "c4f61bcdce08",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "GAO: Agency Sharing Prices is Not Alright",
+   "agency": "SmallGovCon",
+   "date": "2026-12-02",
+   "vehicles": [],
+   "url": "https://smallgovcon.com/gaobidprotests/gao-agency-sharing-prices-is-not-alright/",
+   "first_seen": "2026-12-11"
   },
   {
    "id": "292354a35e47",
@@ -111,6 +144,171 @@
    "first_seen": "2026-12-10"
   },
   {
+   "id": "6c83904735c7",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Executive Order Requires Contractors to Not Talk to Congress without White House Approval",
+   "agency": "SmallGovCon",
+   "date": "2026-11-23",
+   "vehicles": [],
+   "url": "https://smallgovcon.com/federal-government-contracting/executive-order-requires-contractors-to-not-talk-to-congress-without-white-house-approval/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "5ad573cfa016",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Govology Webinar! 2026 Government Contracting Year-End Review, December 8, 2026",
+   "agency": "SmallGovCon",
+   "date": "2026-11-23",
+   "vehicles": [],
+   "url": "https://smallgovcon.com/events/govology-webinar-2026-government-contracting-year-end-review-december-8-2026/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "bb5119b1dca6",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "CMMC Level 2 Requirements During the Phase II Suspension: Getting the Self-Assessment Right",
+   "agency": "SteelCloud",
+   "date": "2026-11-02",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/cmmc-level-2-requirements-self-assessment/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "21ab1221edbd",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "GSA exposed sensitive information to all agency users on Google Drive, OIG finds",
+   "agency": "FedScoop",
+   "date": "2026-10-28",
+   "vehicles": [],
+   "url": "https://fedscoop.com/gsa-exposed-sensitive-information-on-google-drive-watchdog/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "5b5953915418",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Closing the visibility gaps putting public programs at risk",
+   "agency": "FedScoop",
+   "date": "2026-10-28",
+   "vehicles": [],
+   "url": "https://fedscoop.com/closing-the-visibility-gaps-putting-public-programs-at-risk/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "24963f15a6fe",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Can government and industry prove they\u2019re ready for a cyberattack?",
+   "agency": "FedScoop",
+   "date": "2026-10-20",
+   "vehicles": [],
+   "url": "https://fedscoop.com/federal-government-agencies-industry-cybera/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "7ebeb91f7233",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "GAO to monitor government AI use, hire AI experts in coming years",
+   "agency": "FedScoop",
+   "date": "2026-10-19",
+   "vehicles": [],
+   "url": "https://fedscoop.com/gao-to-monitor-government-ai-use-hire-ai-experts-in-coming-years/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2b101230132c",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "From IT To CMMC: Implementing A Practical Approach To Cybersecurity\u00a0",
+   "agency": "SteelCloud",
+   "date": "2026-10-14",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/from-it-to-cmmc-implementing-a-practical-approach-to-cybersecurity/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "81f5309d95ba",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "30,000-plus veterans affected by Baylor Genetics\u2019 cybersecurity breach",
+   "agency": "FedScoop",
+   "date": "2026-09-21",
+   "vehicles": [],
+   "url": "https://fedscoop.com/veterans-affairs-email-baylor-genetics-cybersecurity-breach/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "61f664378c2e",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Despite upgrades, IRS cyber program still \u2018not effective,\u2019 watchdog says",
+   "agency": "FedScoop",
+   "date": "2026-09-18",
+   "vehicles": [],
+   "url": "https://fedscoop.com/irs-cybersecurity-fisma-tigta-report/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "ac393ad4778d",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "CHECKLIST: 5 Signs Your Compliance Program is Working Against You",
+   "agency": "SteelCloud",
+   "date": "2026-07-27",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/checklist-5-signs-your-compliance-program-is-working-against-you/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "0d21c4d2b307",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "7 Reasons to Automate Your CMMC Program",
+   "agency": "SteelCloud",
+   "date": "2026-07-22",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/7-reasons-to-automate-your-cmmc-compliance/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "91db54699be7",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "5 Things Federal Contractors Must Know About CMMC",
+   "agency": "SteelCloud",
+   "date": "2026-07-20",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/5-things-federal-contractors-must-know-about-cmmc/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "9287f16877d7",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "What the CMMC Phase II Suspension Means for Contractors and How to Stay Ready",
+   "agency": "SteelCloud",
+   "date": "2026-07-16",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/what-the-cmmc-phase-ii-suspension-means-for-contractors-and-how-to-stay-ready/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "089aae3ba53a",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "The CMMC Compliance Checklist: How To Prepare for Your DIB Audit",
+   "agency": "SteelCloud",
+   "date": "2026-06-08",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/cmmc-compliance-checklist/",
+   "first_seen": "2026-12-11"
+  },
+  {
    "id": "bff1b96e1684",
    "kind": "cmmc",
    "entity": "",
@@ -119,6 +317,39 @@
    "date": "2026-03-24",
    "vehicles": [],
    "url": "https://www.meritalk.com/the-fedramp-high-supply-crisis-is-a-federal-security-problem-not-a-procurement-footnote/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "438ed0da06cb",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "How CMMC Automation Delivers a Competitive Advantage to the DIB",
+   "agency": "SteelCloud",
+   "date": "2026-01-31",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/how-cmmc-automation-delivers-a-competitive-advantage-to-the-dib/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "2fcc49263c6d",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Collaborating on STIG and CMMC Technologies at CDCA",
+   "agency": "SteelCloud",
+   "date": "2025-12-18",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/collaborating-on-stig-and-cmmc-technologies-at-cdca/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "304aab6c3fa7",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "What is CMMC Phase 1?",
+   "agency": "SteelCloud",
+   "date": "2025-11-13",
+   "vehicles": [],
+   "url": "https://www.steelcloud.com/what-is-cmmc-phase-1/",
    "first_seen": "2026-12-11"
   },
   {
