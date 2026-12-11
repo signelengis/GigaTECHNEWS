@@ -64,15 +64,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <script>
 const F={kind:"all",veh:"all",q:""};
 const KINDS=[["all","All"],["prime","Prime"],["sub","Sub"],["news","News"]];
-const VEH=["all","T4NG","T4NG2","OASIS+","FAA eFAST","GSA MAS"];
+const VEH=["all","T4NG2","T4NG","OASIS+","FAA eFAST","GSA MAS"];
 const OS="OrangeSlices";
 const TODAY=new Date().toISOString().slice(0,10);
 const SEED=[
-{id:"seed-visn4",kind:"prime",entity:"GIGATECH LLC",title:"VA VISN4 coding services BPA: 5-year single award, won over 3 other bidders (Award 36C24427A0014)",agency:"Dept. of Veterans Affairs",amount:3892440,date:"",vehicles:["GSA MAS"],url:"https://orangeslices.ai/gigatech-beats-out-three-to-win-va-visn4-coding-services-bpa/",first_seen:TODAY},
+{id:"seed-visn4",kind:"prime",entity:"GIGATECH LLC",title:"VA VISN4 coding services BPA: 5-year single award, won over 3 other bidders (Award 36C24427A0014)",agency:"Dept. of Veterans Affairs",amount:3892440,date:"",vehicles:["GSA MAS"],url:"https://orangeslices.ai/gigatech-beats-out-three-to-win-va-visn4-coding-services-bpa/",first_seen:"2026-12-10"},
 {id:"seed-os-oasis",kind:"news",entity:"Zetta Solutions",title:"Zetta Solutions awarded OASIS+ in both SDVOSB and Total Small Business categories",agency:OS,date:"",vehicles:["OASIS+"],url:"https://orangeslices.ai/zetta-solutions-awarded-the-oasis-contract-vehicle-in-both-the-service-disabled-veteran-owned-small-business-sdvosb-and-total-small-business-sb-categories/",first_seen:"2000-01-01"},
 {id:"seed-os-protest",kind:"news",entity:"Zetta Solutions",title:"First post-award protest of the $60.7B VA T4NG2 dismissed",agency:OS,date:"",vehicles:["T4NG2"],url:"https://orangeslices.ai/first-post-award-protest-of-60-7b-t4ng2-dismissed-more-to-come-after-debriefs/",first_seen:"2000-01-01"},
 {id:"seed-os-scoop",kind:"news",entity:"GigaTECH",title:"VA Off-Site Medical Coding: GigaTECH wins again under GSA MAS",agency:OS,date:"",vehicles:["GSA MAS"],url:"https://orangeslices.ai/cms-wqc-uscis-odos-va-occ-75m-doi-taams-niaid-ocio-usocom-tak-army-pmrt-dha-sas-uspto-e2e-si-uscg-force-design-usaf-cms-sbir-prime-acquisition-scoop/",first_seen:"2000-01-01"},
-{id:"seed-t4ng-sub",kind:"sub",entity:"GIGATECH LLC",prime:"Sierra7, Inc.",title:"GigaTECH subcontract to Sierra7 under VA T4NG (original vehicle)",agency:"Dept. of Veterans Affairs",date:"",vehicles:["T4NG"],url:"#",first_seen:"2000-01-01"},
+{id:"seed-t4ng-sub",kind:"sub",entity:"GIGATECH LLC",prime:"Sierra7, Inc.",title:"GigaTECH subcontract to Sierra7 under VA T4NG (original vehicle)",agency:"Dept. of Veterans Affairs",date:"",vehicles:["T4NG","T4NG2"],url:"#",first_seen:"2000-01-01"},
 {id:"seed-wt-judge",kind:"news",entity:"Zetta Solutions",title:"Judge sides with VA in T4NG2 protest case; Zetta Solutions on the final 33-awardee roster",agency:"Washington Technology",date:"2026-03",vehicles:["T4NG2"],url:"https://www.washingtontechnology.com/contracts/2026/03/judge-sides-va-t4ng2-protest-case/412515/",first_seen:"2000-01-01"},
 {id:"seed-wt-awards",kind:"news",entity:"Zetta Solutions",title:"Veterans Affairs makes awards on $60B IT vehicle recompete (Zetta Solutions among the 30 winners)",agency:"Washington Technology",date:"2023-10",vehicles:["T4NG2"],url:"https://www.washingtontechnology.com/contracts/2023/10/veterans-affairs-makes-awards-60b-it-vehicle-recompete/391658/",first_seen:"2000-01-01"}
 ];
