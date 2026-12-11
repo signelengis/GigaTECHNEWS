@@ -5,76 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2210%22%20fill=%22%2307040f%22/%3E%3Crect%20x=%222%22%20y=%222%22%20width=%2260%22%20height=%2260%22%20rx=%228%22%20fill=%22none%22%20stroke=%22%2319f3ff%22%20stroke-width=%222%22/%3E%3Cg%20font-family=%22Arial%20Black,Arial,sans-serif%22%20font-weight=%22900%22%20font-size=%2234%22%20text-anchor=%22middle%22%3E%3Ctext%20x=%2235%22%20y=%2245%22%20fill=%22%23ff2a8a%22%3EGT%3C/text%3E%3Ctext%20x=%2229%22%20y=%2245%22%20fill=%22%2319f3ff%22%3EGT%3C/text%3E%3Ctext%20x=%2232%22%20y=%2245%22%20fill=%22%23fff%22%3EGT%3C/text%3E%3C/g%3E%3Crect%20x=%2210%22%20y=%2250%22%20width=%2244%22%20height=%222%22%20fill=%22%23f5e642%22/%3E%3C/svg%3E">
 <title>GigaTECH // Zetta Intel Grid</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Share+Tech+Mono&display=swap">
 <style>
-:root{--void:#07040f;--panel:#0f0a1f;--edge:#2a1f4d;--cy:#19f3ff;--mg:#ff2a8a;--ye:#f5e642;--tx:#d8e6ff;--dim:#7f8bb3;--grid-tint:25,243,255;--scan:0,0,0}
-/* Fallout — Pip-Boy amber on olive-black */
-[data-theme="fallout"]{--void:#0b0e02;--panel:#151a06;--edge:#2e3a0e;--cy:#33ff66;--mg:#ffb000;--ye:#33ff66;--tx:#c8e6a0;--dim:#6b7a4a;--grid-tint:51,255,102;--scan:0,0,0}
-/* GTA6 — Vice City neon pink + teal on midnight */
-[data-theme="gta6"]{--void:#0a0416;--panel:#140826;--edge:#3a1260;--cy:#00e5ff;--mg:#ff3cac;--ye:#ffe14d;--tx:#e8d4ff;--dim:#8b6aad;--grid-tint:255,60,172;--scan:20,4,30}
-/* Portal — Aperture orange + blue on lab white-grey */
-[data-theme="portal"]{--void:#1a1a1e;--panel:#242428;--edge:#3e3e44;--cy:#41a4f5;--mg:#ff8c19;--ye:#ffd45e;--tx:#e8e8ec;--dim:#8e8e96;--grid-tint:65,164,245;--scan:0,0,0}
-/* Overwatch — hero blue + orange on dark navy */
-[data-theme="overwatch"]{--void:#0c1424;--panel:#121e36;--edge:#263556;--cy:#f99e1a;--mg:#43b0f1;--ye:#ffffff;--tx:#d9e4f2;--dim:#6b82a8;--grid-tint:249,158,26;--scan:8,12,20}
-/* Diablo 2 — hellfire red + gold on charred black */
-[data-theme="diablo2"]{--void:#0e0604;--panel:#1a0e08;--edge:#3a1c0c;--cy:#d4a017;--mg:#c0392b;--ye:#d4a017;--tx:#e0cba8;--dim:#8a7250;--grid-tint:212,160,23;--scan:14,6,4}
-*{box-sizing:border-box}
-body{margin:0;background:var(--void);color:var(--tx);font:15px/1.5 "Share Tech Mono",ui-monospace,monospace;
+/* ===== THEME SYSTEM ===== */
+:root{--void:#07040f;--panel:#0f0a1f;--edge:#2a1f4d;--cy:#19f3ff;--mg:#ff2a8a;--ye:#f5e642;--gn:#00e676;--tx:#d8e6ff;--dim:#7f8bb3;--grid-tint:25,243,255;--scan:0,0,0}
+[data-theme="fallout"]{--void:#0b0e02;--panel:#151a06;--edge:#2e3a0e;--cy:#33ff66;--mg:#ffb000;--ye:#33ff66;--gn:#33ff66;--tx:#c8e6a0;--dim:#6b7a4a;--grid-tint:51,255,102;--scan:0,0,0}
+[data-theme="gta6"]{--void:#0a0416;--panel:#140826;--edge:#3a1260;--cy:#00e5ff;--mg:#ff3cac;--ye:#ffe14d;--gn:#76ff03;--tx:#e8d4ff;--dim:#8b6aad;--grid-tint:255,60,172;--scan:20,4,30}
+[data-theme="portal"]{--void:#1a1a1e;--panel:#242428;--edge:#3e3e44;--cy:#41a4f5;--mg:#ff8c19;--ye:#ffd45e;--gn:#66bb6a;--tx:#e8e8ec;--dim:#8e8e96;--grid-tint:65,164,245;--scan:0,0,0}
+[data-theme="overwatch"]{--void:#0c1424;--panel:#121e36;--edge:#263556;--cy:#f99e1a;--mg:#43b0f1;--ye:#ffffff;--gn:#69f0ae;--tx:#d9e4f2;--dim:#6b82a8;--grid-tint:249,158,26;--scan:8,12,20}
+[data-theme="diablo2"]{--void:#0e0604;--panel:#1a0e08;--edge:#3a1c0c;--cy:#d4a017;--mg:#c0392b;--ye:#d4a017;--gn:#8bc34a;--tx:#e0cba8;--dim:#8a7250;--grid-tint:212,160,23;--scan:14,6,4}
+
+/* ===== BASE ===== */
+*{box-sizing:border-box;margin:0}
+body{background:var(--void);color:var(--tx);font:14px/1.5 "Share Tech Mono",ui-monospace,monospace;
  background-image:linear-gradient(rgba(var(--grid-tint),.04) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid-tint),.04) 1px,transparent 1px);background-size:44px 44px}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(var(--scan),.22) 2px 3px)}
-header,main{max-width:1100px;margin:0 auto;padding:0 20px}
-header{padding-top:36px}
-h1{font:700 clamp(30px,6vw,60px)/1 "Chakra Petch",sans-serif;margin:0;letter-spacing:.02em;color:var(--cy);text-shadow:2px 0 var(--mg),-2px 0 var(--ye);animation:glitch 7s infinite steps(1)}
-@keyframes glitch{0%,93%,100%{transform:none;text-shadow:2px 0 var(--mg),-2px 0 var(--ye)}94%{transform:translateX(-4px);text-shadow:-6px 0 var(--mg),6px 0 var(--cy)}96%{transform:translateX(5px) skewX(-6deg)}98%{transform:translateX(-2px)}}
-.logo,.wm{display:block;margin-bottom:14px;animation:glitch 7s infinite steps(1)}
-.logo{height:42px;filter:brightness(0) invert(1) drop-shadow(3px 0 0 #ff2a8a) drop-shadow(-3px 0 0 #19f3ff) drop-shadow(0 0 10px rgba(25,243,255,.6))}
-.wm{font:700 34px/1 "Chakra Petch",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:3px 0 var(--mg),-3px 0 var(--cy),0 0 14px rgba(25,243,255,.6);border-bottom:2px solid var(--mg);width:max-content;padding-bottom:6px}
-.wm b{color:var(--cy);text-shadow:3px 0 var(--mg),-3px 0 var(--ye)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(var(--scan),.18) 2px 3px)}
+a{color:inherit}
+
+/* ===== LAYOUT ===== */
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* ===== HEADER ===== */
+header{padding:28px 0 0;position:relative}
+.hdr-row{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.logo{height:38px;filter:brightness(0) invert(1) drop-shadow(2px 0 0 var(--mg)) drop-shadow(-2px 0 0 var(--cy)) drop-shadow(0 0 8px rgba(var(--grid-tint),.5));animation:glitch 7s infinite steps(1)}
+.wm{font:700 30px/1 "Chakra Petch",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:2px 0 var(--mg),-2px 0 var(--cy),0 0 10px rgba(var(--grid-tint),.5);animation:glitch 7s infinite steps(1)}
+.wm b{color:var(--cy)}
 .wm[hidden],.logo[hidden]{display:none}
-.sub{color:var(--dim);margin:8px 0 22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
-.stat{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--cy);padding:10px 14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
-.stat b{display:block;font:700 28px "Chakra Petch",sans-serif;color:var(--cy)}
-.stat:nth-child(even){border-left-color:var(--mg)}.stat:nth-child(even) b{color:var(--mg)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;position:sticky;top:0;background:linear-gradient(var(--void) 80%,transparent);padding:10px 0;z-index:2}
-button,input{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--edge);padding:6px 12px;cursor:pointer}
-button:hover{border-color:var(--cy)}button[aria-pressed=true]{background:var(--cy);color:var(--void);border-color:var(--cy)}
-input{flex:1;min-width:160px;cursor:text}
+.zetta{font:500 20px/1 "Chakra Petch",sans-serif;color:var(--dim);margin-left:-6px;opacity:.6}
+@keyframes glitch{0%,93%,100%{transform:none}94%{transform:translateX(-3px)}96%{transform:translateX(4px) skewX(-4deg)}98%{transform:translateX(-2px)}}
+
+/* Theme picker — top right corner */
+.theme-pick{position:absolute;top:28px;right:0;display:flex;align-items:center;gap:5px}
+.theme-pick button{font:500 11px "Chakra Petch",sans-serif;padding:3px 9px;text-transform:uppercase;letter-spacing:.04em;background:var(--panel);border:1px solid var(--edge);color:var(--dim);cursor:pointer;transition:all .15s}
+.theme-pick button:hover{border-color:var(--cy);color:var(--tx)}
+.theme-pick button[aria-pressed=true]{background:var(--cy);color:var(--void);border-color:var(--cy)}
+
+.sub{color:var(--dim);margin:4px 0 18px;font-size:13px}
+
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--cy);padding:9px 12px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.stat b{display:block;font:700 26px "Chakra Petch",sans-serif;color:var(--cy)}
+.stat small{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.stat:nth-child(2){border-left-color:var(--mg)}.stat:nth-child(2) b{color:var(--mg)}
+.stat:nth-child(3){border-left-color:var(--ye)}.stat:nth-child(3) b{color:var(--ye)}
+.stat:nth-child(4){border-left-color:var(--gn)}.stat:nth-child(4) b{color:var(--gn)}
+.stat:nth-child(5){border-left-color:var(--cy)}.stat:nth-child(5) b{color:var(--cy)}
+
+/* ===== FILTER BAR ===== */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px;position:sticky;top:0;background:linear-gradient(var(--void) 80%,transparent);padding:8px 0;z-index:2}
+.bar .sep{width:1px;height:24px;background:var(--edge);margin:0 4px;flex-shrink:0}
+button,input{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--edge);cursor:pointer}
+.bar button{padding:5px 11px;font-size:13px}
+.bar button:hover{border-color:var(--cy)}
+.bar button[aria-pressed=true]{background:var(--cy);color:var(--void);border-color:var(--cy)}
+.bar input{flex:1;min-width:140px;padding:5px 10px;font-size:13px;cursor:text}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ye);outline-offset:2px}
-.item{display:grid;grid-template-columns:96px 1fr auto;gap:6px 16px;background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--dim);padding:12px 16px;margin-bottom:10px}
-.item.news{border-left-color:var(--cy)}.item.prime{border-left-color:var(--mg)}.item.sub{border-left-color:var(--ye)}
-.item.fresh{box-shadow:0 0 14px rgba(255,42,138,.35)}
-.d{color:var(--dim)}
-.t a{color:var(--tx);text-decoration:none;font:500 17px "Chakra Petch",sans-serif}.t a:hover{color:var(--cy)}
-.meta{grid-column:2;color:var(--dim);font-size:13px}
-.amt{font:700 18px "Chakra Petch",sans-serif;color:var(--ye);text-align:right}
-.tag{display:inline-block;border:1px solid var(--mg);color:var(--mg);padding:0 6px;margin-right:6px;font-size:12px}
-.new{color:var(--void);background:var(--mg);padding:0 6px;font-size:12px;margin-right:6px}
+
+/* ===== FEED ITEMS ===== */
+.item{display:grid;grid-template-columns:88px 1fr auto;gap:4px 14px;background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--dim);padding:10px 14px;margin-bottom:8px;transition:border-color .15s}
+.item:hover{border-color:rgba(var(--grid-tint),.3)}
+.item.news{border-left-color:var(--cy)}
+.item.prime{border-left-color:var(--mg)}
+.item.sub{border-left-color:var(--ye)}
+.item.cmmc{border-left-color:var(--gn)}
+.item.fresh{box-shadow:0 0 12px rgba(var(--grid-tint),.2)}
+
+.d{color:var(--dim);font-size:13px}
+.t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.t a{color:var(--tx);text-decoration:none;font:500 16px/1.3 "Chakra Petch",sans-serif}.t a:hover{color:var(--cy)}
+.meta{grid-column:2;color:var(--dim);font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.amt{font:700 17px "Chakra Petch",sans-serif;color:var(--ye);text-align:right;white-space:nowrap}
+
+/* Kind pills */
+.pill{display:inline-block;padding:1px 7px;font:700 10px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em;border-radius:2px;flex-shrink:0}
+.pill-prime{background:var(--mg);color:var(--void)}
+.pill-sub{background:var(--ye);color:var(--void)}
+.pill-news{background:var(--cy);color:var(--void)}
+.pill-cmmc{background:var(--gn);color:var(--void)}
+
+/* Vehicle tags */
+.tag{display:inline-block;border:1px solid var(--mg);color:var(--mg);padding:0 5px;font-size:11px}
+.new-badge{display:inline-block;background:var(--mg);color:var(--void);padding:0 6px;font:700 10px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+
 .empty{border:1px dashed var(--edge);padding:28px;text-align:center;color:var(--dim)}
-.themes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.themes button{font:500 13px "Chakra Petch",sans-serif;letter-spacing:.04em;padding:5px 14px;text-transform:uppercase;transition:border-color .15s,background .15s}
-.themes button[aria-pressed=true]{background:var(--cy);color:var(--void);border-color:var(--cy)}
-@media(max-width:620px){.item{grid-template-columns:1fr}.meta{grid-column:1}.amt{text-align:left}}
-@media(prefers-reduced-motion:reduce){h1,.logo,.wm{animation:none}}
+
+/* ===== FOOTER ===== */
+footer{margin-top:40px;padding:16px 0 32px;border-top:1px solid var(--edge);color:var(--dim);font-size:11px;line-height:1.6}
+footer b{color:var(--tx);font-weight:500}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:620px){
+ .item{grid-template-columns:1fr}.meta{grid-column:1}.amt{text-align:left}
+ .theme-pick{position:static;margin-bottom:12px;flex-wrap:wrap}
+ .hdr-row{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.logo,.wm{animation:none}}
 </style>
 </head>
 <body>
-<header>
- <img class="logo" src="https://www.gigatech.net/assets/images/GT-Word-Logo.png" alt="GigaTECH" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="wm" hidden>GIGA<b>TECH</b></span>
- <h1>GIGATECH // ZETTA</h1>
- <p class="sub">Contract awards and news across T4NG, T4NG2, OASIS+, FAA eFAST, GSA MAS. Prime and sub. <span id="upd"></span></p>
- <div class="themes" id="themes"></div>
+<header class="wrap">
+ <div class="theme-pick" id="themes"></div>
+ <div class="hdr-row">
+  <img class="logo" src="https://www.gigatech.net/assets/images/GT-Word-Logo.png" alt="GigaTECH" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+  <span class="wm" hidden>GIGA<b>TECH</b></span>
+  <span class="zetta">// ZETTA</span>
+ </div>
+ <p class="sub">Contract awards, subawards &amp; industry news · T4NG · T4NG2 · OASIS+ · FAA eFAST · GSA MAS · CMMC&nbsp; <span id="upd"></span></p>
  <div class="stats">
-  <div class="stat"><b id="s-all">0</b>signals</div>
-  <div class="stat"><b id="s-prime">0</b>prime awards</div>
-  <div class="stat"><b id="s-sub">0</b>subawards</div>
-  <div class="stat"><b id="s-new">0</b>new this week</div>
+  <div class="stat"><b id="s-all">0</b><small>signals</small></div>
+  <div class="stat"><b id="s-prime">0</b><small>prime awards</small></div>
+  <div class="stat"><b id="s-sub">0</b><small>subawards</small></div>
+  <div class="stat"><b id="s-cmmc">0</b><small>CMMC intel</small></div>
+  <div class="stat"><b id="s-new">0</b><small>new this week</small></div>
  </div>
 </header>
-<main>
+<main class="wrap">
  <div class="bar" id="bar"></div>
  <div id="feed"></div>
 </main>
+<footer class="wrap">
+ <b>Sources:</b> USAspending.gov API · FPDS Atom Feed · Washington Technology · GovCon Wire · ExecutiveGov · Federal News Network · Google News RSS<br>
+ Auto-updated twice daily at 6 AM &amp; 5 PM CT · <a href="https://github.com/signelengis/GigaTECHNEWS" target="_blank" rel="noopener" style="color:var(--cy)">GitHub</a>
+</footer>
 <script>
 /* ---- Theme switcher ---- */
 const THEMES=[["default","Cyber"],["fallout","Fallout"],["gta6","GTA6"],["portal","Portal"],["overwatch","Overwatch"],["diablo2","Diablo 2"]];
@@ -85,8 +139,9 @@ function renderThemes(){const el=document.getElementById("themes");if(!el)return
  el.querySelectorAll("button").forEach(b=>b.onclick=()=>applyTheme(b.dataset.t));}
 applyTheme(curTheme);
 
+/* ---- Data & Filters ---- */
 const F={kind:"all",veh:"all",q:""};
-const KINDS=[["all","All"],["prime","Prime"],["sub","Sub"],["news","News"]];
+const KINDS=[["all","All"],["prime","Prime"],["sub","Sub"],["news","News"],["cmmc","CMMC"]];
 const VEH=["all","T4NG2","T4NG","OASIS+","FAA eFAST","GSA MAS"];
 const OS="OrangeSlices";
 const TODAY=new Date().toISOString().slice(0,10);
@@ -106,32 +161,43 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=n=>n==null?"":"$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:0});
 const weekAgo=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+const pillClass=k=>({prime:"pill-prime",sub:"pill-sub",news:"pill-news",cmmc:"pill-cmmc"}[k]||"pill-news");
 
 function bar(){
- $("bar").innerHTML=KINDS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${F.kind==k}">${l}</button>`).join("")
- +VEH.map(v=>`<button data-v="${v}" aria-pressed="${F.veh==v}">${v=="all"?"Any vehicle":v}</button>`).join("")
- +`<input id="q" placeholder="search agency, title, prime..." value="${esc(F.q)}" aria-label="Search">`;
- $("bar").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.k)F.kind=b.dataset.k;else F.veh=b.dataset.v;bar();draw()});
+ const kinds=KINDS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${F.kind===k}">${l}</button>`).join("");
+ const sep='<span class="sep"></span>';
+ const vehs=VEH.map(v=>`<button data-v="${v}" aria-pressed="${F.veh===v}">${v==="all"?"Any vehicle":v}</button>`).join("");
+ const search=`<input id="q" placeholder="search..." value="${esc(F.q)}" aria-label="Search">`;
+ $("bar").innerHTML=kinds+sep+vehs+sep+search;
+ $("bar").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(b.dataset.k)F.kind=b.dataset.k; else F.veh=b.dataset.v; bar();draw();});
  $("q").oninput=e=>{F.q=e.target.value.toLowerCase();draw()};
 }
 function draw(){
- const list=items.filter(i=>(F.kind=="all"||i.kind==F.kind)&&(F.veh=="all"||(i.vehicles||[]).includes(F.veh))
+ const list=items.filter(i=>(F.kind==="all"||i.kind===F.kind)
+  &&(F.veh==="all"||(i.vehicles||[]).includes(F.veh))
   &&(!F.q||JSON.stringify(i).toLowerCase().includes(F.q)));
- $("feed").innerHTML=list.length?list.map(i=>`
-  <article class="item ${i.kind}${i.first_seen>=weekAgo?" fresh":""}">
+ $("feed").innerHTML=list.length?list.map(i=>{
+  const fresh=i.first_seen>=weekAgo;
+  return `<article class="item ${i.kind}${fresh?" fresh":""}">
    <div class="d">${esc(i.date||"—")}</div>
-   <div class="t">${i.first_seen>=weekAgo?'<span class="new">NEW</span>':""}<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div>
+   <div class="t">
+    <span class="pill ${pillClass(i.kind)}">${i.kind==="cmmc"?"CMMC":i.kind}</span>
+    ${fresh?'<span class="new-badge">NEW</span>':""}
+    <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
+   </div>
    <div class="amt">${money(i.amount)}</div>
-   <div class="meta">${(i.vehicles||[]).map(v=>`<span class="tag">${esc(v)}</span>`).join("")}${esc(i.kind.toUpperCase())} · ${esc(i.entity)}${i.prime?" under "+esc(i.prime):""}${i.agency?" · "+esc(i.agency):""}</div>
-  </article>`).join("")
+   <div class="meta">${(i.vehicles||[]).map(v=>`<span class="tag">${esc(v)}</span>`).join("")}${i.entity?esc(i.entity):""}${i.prime?" under "+esc(i.prime):""}${i.agency?" · "+esc(i.agency):""}</div>
+  </article>`}).join("")
  :`<div class="empty">No signals match. Clear filters, or run the update-feed workflow in the Actions tab to fill the grid.</div>`;
 }
 fetch("data/items.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]})).then(d=>{
  items=merge(d.items||[]);
  $("upd").textContent=d.updated?"Last sync "+d.updated.slice(0,16).replace("T"," ")+" UTC":"No sync yet.";
  $("s-all").textContent=items.length;
- $("s-prime").textContent=items.filter(i=>i.kind=="prime").length;
- $("s-sub").textContent=items.filter(i=>i.kind=="sub").length;
+ $("s-prime").textContent=items.filter(i=>i.kind==="prime").length;
+ $("s-sub").textContent=items.filter(i=>i.kind==="sub").length;
+ $("s-cmmc").textContent=items.filter(i=>i.kind==="cmmc").length;
  $("s-new").textContent=items.filter(i=>i.first_seen>=weekAgo).length;
  bar();draw();
 });

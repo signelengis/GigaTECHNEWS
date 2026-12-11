@@ -197,9 +197,56 @@ def fpds():
                 "vehicles": tag(txt), "url": link or f"https://www.fpds.gov/ezsearch/search.do?q=PIID:{urllib.parse.quote(piid)}"})
     return items
 
+# ---------------------------------------------------------------------------
+# CMMC news — Cybersecurity Maturity Model Certification coverage
+# ---------------------------------------------------------------------------
+CMMC_RE = re.compile(
+    r"CMMC|cybersecurity maturity model|NIST 800-171|NIST SP 800-171|DFARS 252\.204-7012"
+    r"|DFARS 7021|cyber certification|C3PAO|FedRAMP moderate"
+    r"|controlled unclassified information\b|CUI\s+(?:requirement|rule|compliance|program)",
+    re.I)
+
+def cmmc():
+    """Collect CMMC / cyber-compliance news from RSS feeds and Google News."""
+    items, seen = [], set()
+
+    # Scan the same GovCon feeds for CMMC content
+    for feed_url, source_name in GOVCON_FEEDS:
+        for title, link, pub, _src in _parse_rss(feed_url):
+            if not CMMC_RE.search(title) or link in seen:
+                continue
+            seen.add(link)
+            items.append({"id": iid("cmmc", link), "kind": "cmmc",
+                "entity": "", "title": title, "agency": source_name,
+                "date": _parse_date(pub), "vehicles": [], "url": link})
+
+    # Google News queries for CMMC topics
+    cmmc_queries = [
+        "CMMC certification contractors",
+        "CMMC 2.0 rule compliance",
+        "CMMC final rule defense contractors",
+        "NIST 800-171 compliance federal",
+        "DFARS cybersecurity contractor requirement",
+        "C3PAO CMMC assessment",
+        "CMMC small business",
+    ]
+    for q in cmmc_queries:
+        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:3m") + "&hl=en-US&gl=US&ceid=US:en"
+        for title, link, pub, src in _parse_rss(url):
+            if link in seen:
+                continue
+            # Require at least a loose CMMC/cyber-compliance signal in the title
+            if not CMMC_RE.search(title):
+                continue
+            seen.add(link)
+            items.append({"id": iid("cmmc", link), "kind": "cmmc",
+                "entity": "", "title": title, "agency": src or "",
+                "date": _parse_date(pub), "vehicles": [], "url": link})
+    return items
+
 if __name__ == "__main__":
     old = {i["id"]: i for i in (json.loads(OUT.read_text())["items"] if OUT.exists() else [])}
-    for i in awards() + fpds() + news():
+    for i in awards() + fpds() + news() + cmmc():
         i["first_seen"] = old.get(i["id"], {}).get("first_seen", TODAY)
         old[i["id"]] = i
     items = sorted(old.values(), key=lambda i: i.get("date") or "", reverse=True)
