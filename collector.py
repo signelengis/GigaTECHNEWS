@@ -215,32 +215,66 @@ CMMC_RE = re.compile(
     r"|FedRAMP\s+(?:high|moderate|authorization|compliance)",
     re.I)
 
-# Dedicated CMMC / federal cyber RSS feeds
-CMMC_FEEDS = [
-    ("https://washingtontechnology.com/rss/all/",    "Washington Technology"),
-    ("https://www.govconwire.com/feed/",              "GovCon Wire"),
-    ("https://www.executivegov.com/feed/",             "ExecutiveGov"),
-    ("https://federalnewsnetwork.com/feed/",           "Federal News Network"),
-    ("https://www.nextgov.com/rss/all/",               "Nextgov/FCW"),
-    ("https://www.meritalk.com/feed/",                 "MeriTalk"),
+# ---------------------------------------------------------------------------
+# CMMC RSS feeds — two tiers:
+#   1. CMMC-specific tag/category feeds (almost every article is a hit)
+#   2. Broad GovCon/federal-cyber feeds (filtered by CMMC_RE)
+# ---------------------------------------------------------------------------
+CMMC_TAG_FEEDS = [
+    # Pre-filtered feeds — every article is CMMC-relevant, no regex needed
+    ("https://federalnewsnetwork.com/category/technology/cybersecurity/feed/", "Federal News Network"),
+    ("https://fedscoop.com/tag/cybersecurity/feed/",         "FedScoop"),
+    ("https://www.steelcloud.com/tag/cmmc/feed/",            "SteelCloud"),
+    ("https://www.insidegovernmentcontracts.com/feed/",      "Inside Gov Contracts"),
+    ("https://smallgovcon.com/feed/",                        "SmallGovCon"),
+]
+
+CMMC_BROAD_FEEDS = [
+    # General feeds — need CMMC_RE filtering
+    ("https://washingtontechnology.com/rss/all/",            "Washington Technology"),
+    ("https://www.govconwire.com/feed/",                     "GovCon Wire"),
+    ("https://www.executivegov.com/feed/",                   "ExecutiveGov"),
+    ("https://federalnewsnetwork.com/feed/",                 "Federal News Network"),
+    ("https://www.nextgov.com/rss/all/",                     "Nextgov/FCW"),
+    ("https://www.meritalk.com/feed/",                       "MeriTalk"),
+    ("https://cyberscoop.com/feed/",                         "CyberScoop"),
+    ("https://defensescoop.com/feed/",                       "DefenseScoop"),
+    ("https://www.c4isrnet.com/arc/outboundfeeds/rss/category/cyber/?outputType=xml", "C4ISRNet"),
 ]
 
 def cmmc():
     """Collect ALL CMMC / cyber-compliance news — industry-wide."""
     items, seen = [], set()
 
-    # --- Scan GovCon + federal tech feeds for any CMMC/cyber-compliance article ---
-    for feed_url, source_name in CMMC_FEEDS:
+    # --- Tier 1: CMMC-specific tag feeds (trust the tag, light filter) ---
+    for feed_url, source_name in CMMC_TAG_FEEDS:
         for title, link, pub, _src, desc in _parse_rss(feed_url):
+            if not link or link in seen:
+                continue
+            # Light filter: accept anything from a CMMC-tagged feed that mentions
+            # cyber, compliance, contractor, NIST, DFARS, DoD, etc.
             text = title + " " + desc
-            if not CMMC_RE.search(text) or link in seen:
+            if not re.search(r"cyber|CMMC|NIST|DFARS|compliance|contractor|DoD|CUI|FedRAMP|zero trust|C3PAO|audit", text, re.I):
                 continue
             seen.add(link)
             items.append({"id": iid("cmmc", link), "kind": "cmmc",
                 "entity": "", "title": title, "agency": source_name,
                 "date": _parse_date(pub), "vehicles": [], "url": link})
 
-    # --- Google News RSS — broad CMMC queries, 6-month window ---
+    # --- Tier 2: Broad GovCon/cyber feeds filtered by CMMC regex ---
+    for feed_url, source_name in CMMC_BROAD_FEEDS:
+        for title, link, pub, _src, desc in _parse_rss(feed_url):
+            if not link or link in seen:
+                continue
+            text = title + " " + desc
+            if not CMMC_RE.search(text):
+                continue
+            seen.add(link)
+            items.append({"id": iid("cmmc", link), "kind": "cmmc",
+                "entity": "", "title": title, "agency": source_name,
+                "date": _parse_date(pub), "vehicles": [], "url": link})
+
+    # --- Tier 3: Google News RSS — broad CMMC queries, 6-month window ---
     cmmc_queries = [
         "CMMC compliance",
         "CMMC 2.0",
@@ -259,13 +293,15 @@ def cmmc():
         "zero trust federal contractors",
         "FedRAMP authorization defense",
         "CUI compliance defense contractors",
+        "CMMC DoD rule 2024 2025 2026",
+        "CMMC news",
+        "CMMC contractor cybersecurity news",
     ]
     for q in cmmc_queries:
         url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:6m") + "&hl=en-US&gl=US&ceid=US:en"
         for title, link, pub, src, desc in _parse_rss(url):
-            if link in seen:
+            if not link or link in seen:
                 continue
-            # Match on title OR description
             text = title + " " + desc
             if not CMMC_RE.search(text):
                 continue
