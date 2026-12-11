@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <header>
  <img class="logo" src="https://www.gigatech.net/assets/images/GT-Word-Logo.png" alt="GigaTECH" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="wm" hidden>GIGA<b>TECH</b></span>
  <h1>GIGATECH // ZETTA</h1>
- <p class="sub">Contract awards and news across T4NG2, OASIS+, FAA eFAST, GSA MAS. Prime and sub. <span id="upd"></span></p>
+ <p class="sub">Contract awards and news across T4NG, T4NG2, OASIS+, FAA eFAST, GSA MAS. Prime and sub. <span id="upd"></span></p>
  <div class="stats">
   <div class="stat"><b id="s-all">0</b>signals</div>
   <div class="stat"><b id="s-prime">0</b>prime awards</div>
@@ -63,7 +63,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 <script>
 const F={kind:"all",veh:"all",q:""};
 const KINDS=[["all","All"],["prime","Prime"],["sub","Sub"],["news","News"]];
-const VEH=["all","T4NG2","OASIS+","FAA eFAST","GSA MAS"];
+const VEH=["all","T4NG","T4NG2","OASIS+","FAA eFAST","GSA MAS"];
+const OS="OrangeSlices";
+const TODAY=new Date().toISOString().slice(0,10);
+const SEED=[
+{id:"seed-visn4",kind:"prime",entity:"GIGATECH LLC",title:"VA VISN4 coding services BPA: 5-year single award, won over 3 other bidders (Award 36C24427A0014)",agency:"Dept. of Veterans Affairs",amount:3892440,date:"",vehicles:["GSA MAS"],url:"https://orangeslices.ai/gigatech-beats-out-three-to-win-va-visn4-coding-services-bpa/",first_seen:TODAY},
+{id:"seed-os-oasis",kind:"news",entity:"Zetta Solutions",title:"Zetta Solutions awarded OASIS+ in both SDVOSB and Total Small Business categories",agency:OS,date:"",vehicles:["OASIS+"],url:"https://orangeslices.ai/zetta-solutions-awarded-the-oasis-contract-vehicle-in-both-the-service-disabled-veteran-owned-small-business-sdvosb-and-total-small-business-sb-categories/",first_seen:"2000-01-01"},
+{id:"seed-os-protest",kind:"news",entity:"Zetta Solutions",title:"First post-award protest of the $60.7B VA T4NG2 dismissed",agency:OS,date:"",vehicles:["T4NG2"],url:"https://orangeslices.ai/first-post-award-protest-of-60-7b-t4ng2-dismissed-more-to-come-after-debriefs/",first_seen:"2000-01-01"},
+{id:"seed-os-scoop",kind:"news",entity:"GigaTECH",title:"VA Off-Site Medical Coding: GigaTECH wins again under GSA MAS",agency:OS,date:"",vehicles:["GSA MAS"],url:"https://orangeslices.ai/cms-wqc-uscis-odos-va-occ-75m-doi-taams-niaid-ocio-usocom-tak-army-pmrt-dha-sas-uspto-e2e-si-uscg-force-design-usaf-cms-sbir-prime-acquisition-scoop/",first_seen:"2000-01-01"},
+{id:"seed-t4ng-sub",kind:"sub",entity:"GIGATECH LLC",prime:"Sierra7, Inc.",title:"GigaTECH subcontract to Sierra7 under VA T4NG (original vehicle)",agency:"Dept. of Veterans Affairs",date:"",vehicles:["T4NG"],url:"#",first_seen:"2000-01-01"},
+{id:"seed-wt-judge",kind:"news",entity:"Zetta Solutions",title:"Judge sides with VA in T4NG2 protest case; Zetta Solutions on the final 33-awardee roster",agency:"Washington Technology",date:"2026-03",vehicles:["T4NG2"],url:"https://www.washingtontechnology.com/contracts/2026/03/judge-sides-va-t4ng2-protest-case/412515/",first_seen:"2000-01-01"},
+{id:"seed-wt-awards",kind:"news",entity:"Zetta Solutions",title:"Veterans Affairs makes awards on $60B IT vehicle recompete (Zetta Solutions among the 30 winners)",agency:"Washington Technology",date:"2023-10",vehicles:["T4NG2"],url:"https://www.washingtontechnology.com/contracts/2023/10/veterans-affairs-makes-awards-60b-it-vehicle-recompete/391658/",first_seen:"2000-01-01"}
+];
+function merge(a){const seen=new Set(a.map(i=>i.url));
+ return a.concat(SEED.filter(s=>!seen.has(s.url))).sort((x,y)=>(y.date||y.first_seen||"").localeCompare(x.date||x.first_seen||""));}
 let items=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -82,7 +95,7 @@ function draw(){
   &&(!F.q||JSON.stringify(i).toLowerCase().includes(F.q)));
  $("feed").innerHTML=list.length?list.map(i=>`
   <article class="item ${i.kind}${i.first_seen>=weekAgo?" fresh":""}">
-   <div class="d">${esc(i.date||"")}</div>
+   <div class="d">${esc(i.date||"—")}</div>
    <div class="t">${i.first_seen>=weekAgo?'<span class="new">NEW</span>':""}<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div>
    <div class="amt">${money(i.amount)}</div>
    <div class="meta">${(i.vehicles||[]).map(v=>`<span class="tag">${esc(v)}</span>`).join("")}${esc(i.kind.toUpperCase())} · ${esc(i.entity)}${i.prime?" under "+esc(i.prime):""}${i.agency?" · "+esc(i.agency):""}</div>
@@ -90,7 +103,7 @@ function draw(){
  :`<div class="empty">No signals match. Clear filters, or run the update-feed workflow in the Actions tab to fill the grid.</div>`;
 }
 fetch("data/items.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]})).then(d=>{
- items=d.items||[];
+ items=merge(d.items||[]);
  $("upd").textContent=d.updated?"Last sync "+d.updated.slice(0,16).replace("T"," ")+" UTC":"No sync yet.";
  $("s-all").textContent=items.length;
  $("s-prime").textContent=items.filter(i=>i.kind=="prime").length;
