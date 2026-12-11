@@ -97,25 +97,36 @@ def _parse_date(raw):
 
 ENTITY_RE = re.compile(r"giga\s?tech|zetta solutions", re.I)
 
+# ---------------------------------------------------------------------------
+# GovCon RSS feeds — each is scanned for GigaTECH / Zetta mentions
+# ---------------------------------------------------------------------------
+GOVCON_FEEDS = [
+    ("https://washingtontechnology.com/rss/all/",  "Washington Technology"),
+    ("https://www.govconwire.com/feed/",            "GovCon Wire"),
+    ("https://www.executivegov.com/feed/",           "ExecutiveGov"),
+    ("https://federalnewsnetwork.com/feed/",         "Federal News Network"),
+]
+
 def news():
     items, seen = [], set()
 
-    # --- Washington Technology RSS (full feed, filtered for our entities) ---
-    WT_FEED = "https://washingtontechnology.com/rss/all/"
-    for title, link, pub, _src in _parse_rss(WT_FEED):
-        text = title
-        if not ENTITY_RE.search(text) or link in seen:
-            continue
-        seen.add(link)
-        items.append({"id": iid("n", link), "kind": "news",
-            "entity": "Zetta Solutions" if re.search("zetta", title, re.I) else "GigaTECH",
-            "title": title, "agency": "Washington Technology",
-            "date": _parse_date(pub), "vehicles": tag(title), "url": link})
+    # --- Direct RSS feeds from GovCon outlets ---
+    for feed_url, source_name in GOVCON_FEEDS:
+        for title, link, pub, _src in _parse_rss(feed_url):
+            text = title
+            if not ENTITY_RE.search(text) or link in seen:
+                continue
+            seen.add(link)
+            items.append({"id": iid("n", link), "kind": "news",
+                "entity": "Zetta Solutions" if re.search("zetta", title, re.I) else "GigaTECH",
+                "title": title, "agency": source_name,
+                "date": _parse_date(pub), "vehicles": tag(title), "url": link})
 
-    # --- Google News RSS (multiple keyword queries) ---
+    # --- Google News RSS (multiple keyword queries — catches everything else) ---
     queries = ['"GigaTECH" contract award', '"GigaTECH" SDVOSB', '"Zetta Solutions" T4NG2', '"Zetta Solutions" OASIS',
                '"Zetta Solutions" award', '"GigaTECH" FAA eFAST', '"GigaTECH" Sierra7',
-               '"GigaTECH" "Washington Technology"', '"Zetta Solutions" "Washington Technology"']
+               '"GigaTECH" "Washington Technology"', '"Zetta Solutions" "Washington Technology"',
+               '"GigaTECH" GovCon', '"Zetta Solutions" GovCon']
     for q in queries:
         url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:1y") + "&hl=en-US&gl=US&ceid=US:en"
         for title, link, pub, src in _parse_rss(url):
@@ -128,9 +139,67 @@ def news():
                 "vehicles": tag(title), "url": link})
     return items
 
+# ---------------------------------------------------------------------------
+# FPDS Atom Feed — live contract actions filed for our entities
+# ---------------------------------------------------------------------------
+FPDS_ATOM = "https://www.fpds.gov/ezsearch/FEEDS/ATOM?s=FPDS.GOV&FEED_NAME=PUBLIC&q="
+
+def fpds():
+    """Pull recent contract actions from FPDS for our entities (last 90 days)."""
+    items = []
+    ninety_ago = (dt.date.today() - dt.timedelta(days=90)).strftime("%Y/%m/%d")
+    today_str = dt.date.today().strftime("%Y/%m/%d")
+    ns = {"at": "http://www.w3.org/2005/Atom", "ns1": "https://www.fpds.gov/FPDS"}
+
+    for name in ENTITIES:
+        query = f'VENDOR_FULL_NAME:"{name}" LAST_MOD_DATE:[{ninety_ago},{today_str}]'
+        url = FPDS_ATOM + urllib.parse.quote(query)
+        try:
+            data = urllib.request.urlopen(url, timeout=60).read()
+            root = ET.fromstring(data)
+        except Exception as e:
+            print("fpds fail", name, e); continue
+
+        for entry in root.findall("at:entry", ns):
+            title_el = entry.findtext("at:title", "", ns)
+            link_el = entry.find("at:link", ns)
+            link = link_el.get("href", "") if link_el is not None else ""
+
+            # Extract key fields from the FPDS content
+            content = entry.find("at:content", ns)
+            award_el = content.find(".//ns1:awardContractID", ns) if content is not None else None
+            vendor_el = content.find(".//ns1:vendorName", ns) if content is not None else None
+            agency_el = content.find(".//ns1:contractingOfficeName", ns) if content is not None else None
+            amount_el = content.find(".//ns1:obligatedAmount", ns) if content is not None else None
+            date_el = content.find(".//ns1:signedDate", ns) if content is not None else None
+            piid_el = content.find(".//ns1:PIID", ns) if content is not None else None
+            desc_el = content.find(".//ns1:descriptionOfContractRequirement", ns) if content is not None else None
+
+            piid = piid_el.text if piid_el is not None and piid_el.text else ""
+            vendor = vendor_el.text if vendor_el is not None and vendor_el.text else name
+            desc = desc_el.text if desc_el is not None and desc_el.text else title_el or piid
+            agency = agency_el.text if agency_el is not None and agency_el.text else ""
+            signed = date_el.text if date_el is not None and date_el.text else ""
+            try: amount = float(amount_el.text) if amount_el is not None and amount_el.text else None
+            except ValueError: amount = None
+
+            # Filter by UEI if present in the feed
+            uei_el = content.find(".//ns1:UEINumber", ns) if content is not None else None
+            uei = uei_el.text.strip() if uei_el is not None and uei_el.text else ""
+            if ALLOWED_UEIS and uei and uei not in ALLOWED_UEIS:
+                continue
+
+            txt = f"{piid} {desc}"
+            d = signed[:10] if signed else ""
+            items.append({"id": iid("fpds", piid, signed), "kind": "prime", "entity": vendor,
+                "title": desc[:120] or piid, "award_id": piid,
+                "agency": agency, "amount": amount, "date": d,
+                "vehicles": tag(txt), "url": link or f"https://www.fpds.gov/ezsearch/search.do?q=PIID:{urllib.parse.quote(piid)}"})
+    return items
+
 if __name__ == "__main__":
     old = {i["id"]: i for i in (json.loads(OUT.read_text())["items"] if OUT.exists() else [])}
-    for i in awards() + news():
+    for i in awards() + fpds() + news():
         i["first_seen"] = old.get(i["id"], {}).get("first_seen", TODAY)
         old[i["id"]] = i
     items = sorted(old.values(), key=lambda i: i.get("date") or "", reverse=True)
