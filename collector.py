@@ -70,25 +70,62 @@ def awards():
                 "url": f'https://www.usaspending.gov/search/?searchHash=subaward&subawardee={urllib.parse.quote(r.get("Sub-Awardee Name") or "")}'})
     return items
 
+def _parse_rss(url, timeout=30):
+    """Fetch and parse an RSS feed, returning a list of (title, link, pubDate, source) tuples."""
+    try:
+        root = ET.fromstring(urllib.request.urlopen(url, timeout=timeout).read())
+    except Exception as e:
+        print("rss fail", url[:80], e); return []
+    entries = []
+    for it in root.iter("item"):
+        entries.append((it.findtext("title", ""), it.findtext("link", ""),
+                        it.findtext("pubDate", ""), it.findtext("source", "")))
+    # Also handle Atom feeds (<entry> with <title>, <link href=...>, <updated>)
+    for it in root.iter("{http://www.w3.org/2005/Atom}entry"):
+        link_el = it.find("{http://www.w3.org/2005/Atom}link")
+        entries.append((it.findtext("{http://www.w3.org/2005/Atom}title", ""),
+                        link_el.get("href", "") if link_el is not None else "",
+                        it.findtext("{http://www.w3.org/2005/Atom}updated", ""), ""))
+    return entries
+
+def _parse_date(raw):
+    """Best-effort date string -> YYYY-MM-DD."""
+    for fmt in ("%a, %d %b %Y %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d"):
+        try: return dt.datetime.strptime(raw.strip()[:25], fmt).date().isoformat()
+        except Exception: pass
+    return TODAY
+
+ENTITY_RE = re.compile(r"giga\s?tech|zetta solutions", re.I)
+
 def news():
     items, seen = [], set()
+
+    # --- Washington Technology RSS (full feed, filtered for our entities) ---
+    WT_FEED = "https://washingtontechnology.com/rss/all/"
+    for title, link, pub, _src in _parse_rss(WT_FEED):
+        text = title
+        if not ENTITY_RE.search(text) or link in seen:
+            continue
+        seen.add(link)
+        items.append({"id": iid("n", link), "kind": "news",
+            "entity": "Zetta Solutions" if re.search("zetta", title, re.I) else "GigaTECH",
+            "title": title, "agency": "Washington Technology",
+            "date": _parse_date(pub), "vehicles": tag(title), "url": link})
+
+    # --- Google News RSS (multiple keyword queries) ---
     queries = ['"GigaTECH" contract award', '"GigaTECH" SDVOSB', '"Zetta Solutions" T4NG2', '"Zetta Solutions" OASIS',
-               '"Zetta Solutions" award', '"GigaTECH" FAA eFAST', '"GigaTECH" Sierra7']
+               '"Zetta Solutions" award', '"GigaTECH" FAA eFAST', '"GigaTECH" Sierra7',
+               '"GigaTECH" "Washington Technology"', '"Zetta Solutions" "Washington Technology"']
     for q in queries:
         url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:1y") + "&hl=en-US&gl=US&ceid=US:en"
-        try:
-            root = ET.fromstring(urllib.request.urlopen(url, timeout=30).read())
-        except Exception as e:
-            print("news fail", q, e); continue
-        for it in root.iter("item"):
-            title, link = it.findtext("title", ""), it.findtext("link", "")
-            if not re.search(r"giga\s?tech|zetta solutions", title + (it.findtext("description") or ""), re.I) or link in seen:
+        for title, link, pub, src in _parse_rss(url):
+            if not ENTITY_RE.search(title) or link in seen:
                 continue
             seen.add(link)
-            try: d = dt.datetime.strptime(it.findtext("pubDate", "")[:25], "%a, %d %b %Y %H:%M:%S").date().isoformat()
-            except Exception: d = TODAY
-            items.append({"id": iid("n", link), "kind": "news", "entity": "Zetta Solutions" if re.search("zetta", title, re.I) else "GigaTECH",
-                "title": title, "agency": it.findtext("source", ""), "date": d, "vehicles": tag(title), "url": link})
+            items.append({"id": iid("n", link), "kind": "news",
+                "entity": "Zetta Solutions" if re.search("zetta", title, re.I) else "GigaTECH",
+                "title": title, "agency": src or "", "date": _parse_date(pub),
+                "vehicles": tag(title), "url": link})
     return items
 
 if __name__ == "__main__":
