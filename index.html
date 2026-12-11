@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Share+Tech+Mono&display=swap">
 <style>
 /* ===== THEME SYSTEM ===== */
-:root{--void:#07040f;--panel:#0f0a1f;--edge:#2a1f4d;--cy:#19f3ff;--mg:#ff2a8a;--ye:#f5e642;--gn:#00e676;--tx:#d8e6ff;--dim:#7f8bb3;--grid-tint:25,243,255;--scan:0,0,0}
+:root{--void:#0a0a18;--panel:#12112a;--edge:#2e2644;--cy:#fcee0a;--mg:#ff2a6d;--ye:#fcee0a;--gn:#00e676;--tx:#e8e4d0;--dim:#8a85a0;--grid-tint:252,238,10;--scan:0,0,0}
 [data-theme="fallout"]{--void:#0b0e02;--panel:#151a06;--edge:#2e3a0e;--cy:#33ff66;--mg:#ffb000;--ye:#33ff66;--gn:#33ff66;--tx:#c8e6a0;--dim:#6b7a4a;--grid-tint:51,255,102;--scan:0,0,0}
 [data-theme="gta6"]{--void:#0a0416;--panel:#140826;--edge:#3a1260;--cy:#00e5ff;--mg:#ff3cac;--ye:#ffe14d;--gn:#76ff03;--tx:#e8d4ff;--dim:#8b6aad;--grid-tint:255,60,172;--scan:20,4,30}
 [data-theme="portal"]{--void:#1a1a1e;--panel:#242428;--edge:#3e3e44;--cy:#41a4f5;--mg:#ff8c19;--ye:#ffd45e;--gn:#66bb6a;--tx:#e8e8ec;--dim:#8e8e96;--grid-tint:65,164,245;--scan:0,0,0}
@@ -134,7 +134,7 @@ footer b{color:var(--tx);font-weight:500}
 </footer>
 <script>
 /* ---- Theme switcher ---- */
-const THEMES=[["default","Cyber"],["fallout","Fallout"],["gta6","GTA6"],["portal","Portal"],["overwatch","Overwatch"],["diablo2","Diablo 2"]];
+const THEMES=[["default","Cyberpunk"],["fallout","Fallout"],["gta6","GTA6"],["portal","Portal"],["overwatch","Overwatch"],["diablo2","Diablo 2"]];
 let curTheme=localStorage.getItem("gt-theme")||"default";
 function applyTheme(t){curTheme=t;document.documentElement.setAttribute("data-theme",t==="default"?"":t);localStorage.setItem("gt-theme",t);renderThemes();}
 function renderThemes(){const el=document.getElementById("themes");if(!el)return;
