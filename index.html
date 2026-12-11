@@ -7,11 +7,21 @@
 <title>GigaTECH // Zetta Intel Grid</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&display=swap">
 <style>
-:root{--void:#07040f;--panel:#0f0a1f;--edge:#2a1f4d;--cy:#19f3ff;--mg:#ff2a8a;--ye:#f5e642;--tx:#d8e6ff;--dim:#7f8bb3}
+:root{--void:#07040f;--panel:#0f0a1f;--edge:#2a1f4d;--cy:#19f3ff;--mg:#ff2a8a;--ye:#f5e642;--tx:#d8e6ff;--dim:#7f8bb3;--grid-tint:25,243,255;--scan:0,0,0}
+/* Fallout — Pip-Boy amber on olive-black */
+[data-theme="fallout"]{--void:#0b0e02;--panel:#151a06;--edge:#2e3a0e;--cy:#33ff66;--mg:#ffb000;--ye:#33ff66;--tx:#c8e6a0;--dim:#6b7a4a;--grid-tint:51,255,102;--scan:0,0,0}
+/* GTA6 — Vice City neon pink + teal on midnight */
+[data-theme="gta6"]{--void:#0a0416;--panel:#140826;--edge:#3a1260;--cy:#00e5ff;--mg:#ff3cac;--ye:#ffe14d;--tx:#e8d4ff;--dim:#8b6aad;--grid-tint:255,60,172;--scan:20,4,30}
+/* Portal — Aperture orange + blue on lab white-grey */
+[data-theme="portal"]{--void:#1a1a1e;--panel:#242428;--edge:#3e3e44;--cy:#41a4f5;--mg:#ff8c19;--ye:#ffd45e;--tx:#e8e8ec;--dim:#8e8e96;--grid-tint:65,164,245;--scan:0,0,0}
+/* Overwatch — hero blue + orange on dark navy */
+[data-theme="overwatch"]{--void:#0c1424;--panel:#121e36;--edge:#263556;--cy:#f99e1a;--mg:#43b0f1;--ye:#ffffff;--tx:#d9e4f2;--dim:#6b82a8;--grid-tint:249,158,26;--scan:8,12,20}
+/* Diablo 2 — hellfire red + gold on charred black */
+[data-theme="diablo2"]{--void:#0e0604;--panel:#1a0e08;--edge:#3a1c0c;--cy:#d4a017;--mg:#c0392b;--ye:#d4a017;--tx:#e0cba8;--dim:#8a7250;--grid-tint:212,160,23;--scan:14,6,4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--void);color:var(--tx);font:15px/1.5 "Share Tech Mono",ui-monospace,monospace;
- background-image:linear-gradient(rgba(25,243,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(25,243,255,.04) 1px,transparent 1px);background-size:44px 44px}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.22) 2px 3px)}
+ background-image:linear-gradient(rgba(var(--grid-tint),.04) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid-tint),.04) 1px,transparent 1px);background-size:44px 44px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(var(--scan),.22) 2px 3px)}
 header,main{max-width:1100px;margin:0 auto;padding:0 20px}
 header{padding-top:36px}
 h1{font:700 clamp(30px,6vw,60px)/1 "Chakra Petch",sans-serif;margin:0;letter-spacing:.02em;color:var(--cy);text-shadow:2px 0 var(--mg),-2px 0 var(--ye);animation:glitch 7s infinite steps(1)}
@@ -41,6 +51,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .tag{display:inline-block;border:1px solid var(--mg);color:var(--mg);padding:0 6px;margin-right:6px;font-size:12px}
 .new{color:var(--void);background:var(--mg);padding:0 6px;font-size:12px;margin-right:6px}
 .empty{border:1px dashed var(--edge);padding:28px;text-align:center;color:var(--dim)}
+.themes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.themes button{font:500 13px "Chakra Petch",sans-serif;letter-spacing:.04em;padding:5px 14px;text-transform:uppercase;transition:border-color .15s,background .15s}
+.themes button[aria-pressed=true]{background:var(--cy);color:var(--void);border-color:var(--cy)}
 @media(max-width:620px){.item{grid-template-columns:1fr}.meta{grid-column:1}.amt{text-align:left}}
 @media(prefers-reduced-motion:reduce){h1,.logo,.wm{animation:none}}
 </style>
@@ -50,6 +63,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
  <img class="logo" src="https://www.gigatech.net/assets/images/GT-Word-Logo.png" alt="GigaTECH" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="wm" hidden>GIGA<b>TECH</b></span>
  <h1>GIGATECH // ZETTA</h1>
  <p class="sub">Contract awards and news across T4NG, T4NG2, OASIS+, FAA eFAST, GSA MAS. Prime and sub. <span id="upd"></span></p>
+ <div class="themes" id="themes"></div>
  <div class="stats">
   <div class="stat"><b id="s-all">0</b>signals</div>
   <div class="stat"><b id="s-prime">0</b>prime awards</div>
@@ -62,6 +76,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
  <div id="feed"></div>
 </main>
 <script>
+/* ---- Theme switcher ---- */
+const THEMES=[["default","Cyber"],["fallout","Fallout"],["gta6","GTA6"],["portal","Portal"],["overwatch","Overwatch"],["diablo2","Diablo 2"]];
+let curTheme=localStorage.getItem("gt-theme")||"default";
+function applyTheme(t){curTheme=t;document.documentElement.setAttribute("data-theme",t==="default"?"":t);localStorage.setItem("gt-theme",t);renderThemes();}
+function renderThemes(){const el=document.getElementById("themes");if(!el)return;
+ el.innerHTML=THEMES.map(([k,l])=>`<button data-t="${k}" aria-pressed="${curTheme===k}">${l}</button>`).join("");
+ el.querySelectorAll("button").forEach(b=>b.onclick=()=>applyTheme(b.dataset.t));}
+applyTheme(curTheme);
+
 const F={kind:"all",veh:"all",q:""};
 const KINDS=[["all","All"],["prime","Prime"],["sub","Sub"],["news","News"]];
 const VEH=["all","T4NG2","T4NG","OASIS+","FAA eFAST","GSA MAS"];
