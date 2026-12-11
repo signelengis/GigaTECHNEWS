@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:02:59.448274Z",
+ "updated": "2026-12-11T18:07:14.023300+00:00",
  "items": [
   {
    "id": "8845d35e392e",
@@ -132,10 +132,8 @@
    "amount": 419503.2,
    "date": "2024-05-28",
    "prime": "SIERRA 7, INC.",
-   "vehicles": [
-    "T4NG2"
-   ],
-   "url": "https://www.usaspending.gov/search",
+   "vehicles": [],
+   "url": "https://www.usaspending.gov/search/?searchHash=subaward&subawardee=GIGATECH%20LLC",
    "first_seen": "2026-12-10"
   },
   {
@@ -194,7 +192,7 @@
    "date": "2020-09-03",
    "prime": "JACOBS TECHNOLOGY INC.",
    "vehicles": [],
-   "url": "https://www.usaspending.gov/search",
+   "url": "https://www.usaspending.gov/search/?searchHash=subaward&subawardee=GIGATECH%20LLC",
    "first_seen": "2026-12-10"
   },
   {
@@ -208,7 +206,7 @@
    "date": "2019-10-02",
    "prime": "JACOBS TECHNOLOGY INC.",
    "vehicles": [],
-   "url": "https://www.usaspending.gov/search",
+   "url": "https://www.usaspending.gov/search/?searchHash=subaward&subawardee=GIGATECH%20LLC",
    "first_seen": "2026-12-10"
   },
   {
@@ -222,7 +220,7 @@
    "date": "2019-09-30",
    "prime": "JACOBS TECHNOLOGY INC.",
    "vehicles": [],
-   "url": "https://www.usaspending.gov/search",
+   "url": "https://www.usaspending.gov/search/?searchHash=subaward&subawardee=GIGATECH%20LLC",
    "first_seen": "2026-12-10"
   },
   {
@@ -236,7 +234,7 @@
    "date": "2019-08-28",
    "prime": "JACOBS TECHNOLOGY INC.",
    "vehicles": [],
-   "url": "https://www.usaspending.gov/search",
+   "url": "https://www.usaspending.gov/search/?searchHash=subaward&subawardee=GIGATECH%20LLC",
    "first_seen": "2026-12-10"
   },
   {
@@ -263,7 +261,7 @@
    "date": "2019-04-23",
    "prime": "JACOBS TECHNOLOGY INC.",
    "vehicles": [],
-   "url": "https://www.usaspending.gov/search",
+   "url": "https://www.usaspending.gov/search/?searchHash=subaward&subawardee=GIGATECH%20LLC",
    "first_seen": "2026-12-10"
   },
   {
@@ -316,7 +314,7 @@
    "date": "2018-10-10",
    "prime": "L-3 NATIONAL SECURITY SOLUTIONS, INC.",
    "vehicles": [],
-   "url": "https://www.usaspending.gov/search",
+   "url": "https://www.usaspending.gov/search/?searchHash=subaward&subawardee=GIGATECH%20LLC",
    "first_seen": "2026-12-10"
   },
   {
@@ -330,7 +328,7 @@
    "date": "2017-12-15",
    "prime": "CACI NSS, LLC",
    "vehicles": [],
-   "url": "https://www.usaspending.gov/search",
+   "url": "https://www.usaspending.gov/search/?searchHash=subaward&subawardee=GIGATECH%20LLC",
    "first_seen": "2026-12-10"
   },
   {
