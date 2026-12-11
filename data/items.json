@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:07:14.023300+00:00",
+ "updated": "2026-12-11T18:23:44.501908+00:00",
  "items": [
   {
    "id": "8845d35e392e",
@@ -26,6 +26,17 @@
    "vehicles": [],
    "url": "https://www.usaspending.gov/award/CONT_IDV_36C24427A0014_3600",
    "first_seen": "2026-12-10"
+  },
+  {
+   "id": "585f37504929",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Cyber auditor sues Pentagon over pause on CMMC audit requirements",
+   "agency": "Washington Technology",
+   "date": "2026-12-09",
+   "vehicles": [],
+   "url": "https://www.washingtontechnology.com/companies/2026/12/cyber-auditor-sues-pentagon-over-pause-cmmc-audit-requirements/417659/",
+   "first_seen": "2026-12-11"
   },
   {
    "id": "960df0ae794d",
