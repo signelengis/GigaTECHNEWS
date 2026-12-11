@@ -71,21 +71,26 @@ def awards():
     return items
 
 def _parse_rss(url, timeout=30):
-    """Fetch and parse an RSS feed, returning a list of (title, link, pubDate, source) tuples."""
+    """Fetch and parse an RSS feed, returning a list of (title, link, pubDate, source, description) tuples."""
     try:
         root = ET.fromstring(urllib.request.urlopen(url, timeout=timeout).read())
     except Exception as e:
         print("rss fail", url[:80], e); return []
     entries = []
     for it in root.iter("item"):
+        desc = it.findtext("description", "") or ""
+        # Strip HTML tags from description for text matching
+        desc_text = re.sub(r"<[^>]+>", " ", desc)
         entries.append((it.findtext("title", ""), it.findtext("link", ""),
-                        it.findtext("pubDate", ""), it.findtext("source", "")))
+                        it.findtext("pubDate", ""), it.findtext("source", ""), desc_text))
     # Also handle Atom feeds (<entry> with <title>, <link href=...>, <updated>)
     for it in root.iter("{http://www.w3.org/2005/Atom}entry"):
         link_el = it.find("{http://www.w3.org/2005/Atom}link")
+        summary = it.findtext("{http://www.w3.org/2005/Atom}summary", "") or ""
         entries.append((it.findtext("{http://www.w3.org/2005/Atom}title", ""),
                         link_el.get("href", "") if link_el is not None else "",
-                        it.findtext("{http://www.w3.org/2005/Atom}updated", ""), ""))
+                        it.findtext("{http://www.w3.org/2005/Atom}updated", ""), "",
+                        re.sub(r"<[^>]+>", " ", summary)))
     return entries
 
 def _parse_date(raw):
@@ -112,15 +117,15 @@ def news():
 
     # --- Direct RSS feeds from GovCon outlets ---
     for feed_url, source_name in GOVCON_FEEDS:
-        for title, link, pub, _src in _parse_rss(feed_url):
-            text = title
+        for title, link, pub, _src, desc in _parse_rss(feed_url):
+            text = title + " " + desc
             if not ENTITY_RE.search(text) or link in seen:
                 continue
             seen.add(link)
             items.append({"id": iid("n", link), "kind": "news",
-                "entity": "Zetta Solutions" if re.search("zetta", title, re.I) else "GigaTECH",
+                "entity": "Zetta Solutions" if re.search("zetta", text, re.I) else "GigaTECH",
                 "title": title, "agency": source_name,
-                "date": _parse_date(pub), "vehicles": tag(title), "url": link})
+                "date": _parse_date(pub), "vehicles": tag(text), "url": link})
 
     # --- Google News RSS (multiple keyword queries — catches everything else) ---
     queries = ['"GigaTECH" contract award', '"GigaTECH" SDVOSB', '"Zetta Solutions" T4NG2', '"Zetta Solutions" OASIS',
@@ -129,14 +134,14 @@ def news():
                '"GigaTECH" GovCon', '"Zetta Solutions" GovCon']
     for q in queries:
         url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:1y") + "&hl=en-US&gl=US&ceid=US:en"
-        for title, link, pub, src in _parse_rss(url):
-            if not ENTITY_RE.search(title) or link in seen:
+        for title, link, pub, src, desc in _parse_rss(url):
+            if not ENTITY_RE.search(title + " " + desc) or link in seen:
                 continue
             seen.add(link)
             items.append({"id": iid("n", link), "kind": "news",
                 "entity": "Zetta Solutions" if re.search("zetta", title, re.I) else "GigaTECH",
                 "title": title, "agency": src or "", "date": _parse_date(pub),
-                "vehicles": tag(title), "url": link})
+                "vehicles": tag(title + " " + desc), "url": link})
     return items
 
 # ---------------------------------------------------------------------------
@@ -198,50 +203,78 @@ def fpds():
     return items
 
 # ---------------------------------------------------------------------------
-# CMMC news — Cybersecurity Maturity Model Certification coverage
+# CMMC news — ALL Cybersecurity Maturity Model Certification coverage
+# Industry-wide, not filtered to GigaTECH/Zetta specifically
 # ---------------------------------------------------------------------------
 CMMC_RE = re.compile(
-    r"CMMC|cybersecurity maturity model|NIST 800-171|NIST SP 800-171|DFARS 252\.204-7012"
-    r"|DFARS 7021|cyber certification|C3PAO|FedRAMP moderate"
-    r"|controlled unclassified information\b|CUI\s+(?:requirement|rule|compliance|program)",
+    r"\bCMMC\b|cybersecurity maturity model|NIST\s*800-171|NIST SP 800-171"
+    r"|DFARS\s*252\.204-7012|DFARS\s*7021|DFARS\s*cybersecurity"
+    r"|\bC3PAO\b|cyber certification|cyber compliance"
+    r"|controlled unclassified information|\bCUI\b.{0,20}(?:requirement|rule|compliance|program|marking)"
+    r"|supply chain\s+cyber|zero trust\s+(?:federal|dod|defense|government|contractor)"
+    r"|FedRAMP\s+(?:high|moderate|authorization|compliance)",
     re.I)
 
+# Dedicated CMMC / federal cyber RSS feeds
+CMMC_FEEDS = [
+    ("https://washingtontechnology.com/rss/all/",    "Washington Technology"),
+    ("https://www.govconwire.com/feed/",              "GovCon Wire"),
+    ("https://www.executivegov.com/feed/",             "ExecutiveGov"),
+    ("https://federalnewsnetwork.com/feed/",           "Federal News Network"),
+    ("https://www.nextgov.com/rss/all/",               "Nextgov/FCW"),
+    ("https://www.meritalk.com/feed/",                 "MeriTalk"),
+]
+
 def cmmc():
-    """Collect CMMC / cyber-compliance news from RSS feeds and Google News."""
+    """Collect ALL CMMC / cyber-compliance news — industry-wide."""
     items, seen = [], set()
 
-    # Scan the same GovCon feeds for CMMC content
-    for feed_url, source_name in GOVCON_FEEDS:
-        for title, link, pub, _src in _parse_rss(feed_url):
-            if not CMMC_RE.search(title) or link in seen:
+    # --- Scan GovCon + federal tech feeds for any CMMC/cyber-compliance article ---
+    for feed_url, source_name in CMMC_FEEDS:
+        for title, link, pub, _src, desc in _parse_rss(feed_url):
+            text = title + " " + desc
+            if not CMMC_RE.search(text) or link in seen:
                 continue
             seen.add(link)
             items.append({"id": iid("cmmc", link), "kind": "cmmc",
                 "entity": "", "title": title, "agency": source_name,
                 "date": _parse_date(pub), "vehicles": [], "url": link})
 
-    # Google News queries for CMMC topics
+    # --- Google News RSS — broad CMMC queries, 6-month window ---
     cmmc_queries = [
-        "CMMC certification contractors",
-        "CMMC 2.0 rule compliance",
-        "CMMC final rule defense contractors",
-        "NIST 800-171 compliance federal",
-        "DFARS cybersecurity contractor requirement",
-        "C3PAO CMMC assessment",
-        "CMMC small business",
+        "CMMC compliance",
+        "CMMC 2.0",
+        "CMMC certification",
+        "CMMC final rule",
+        "CMMC small business contractors",
+        "CMMC assessment C3PAO",
+        "CMMC defense contractors",
+        "CMMC VA veterans affairs",
+        "CMMC SDVOSB",
+        "NIST 800-171 compliance contractors",
+        "DFARS cybersecurity requirements",
+        "CMMC cost small business",
+        "CMMC timeline implementation",
+        "CMMC level 2 requirements",
+        "zero trust federal contractors",
+        "FedRAMP authorization defense",
+        "CUI compliance defense contractors",
     ]
     for q in cmmc_queries:
-        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:3m") + "&hl=en-US&gl=US&ceid=US:en"
-        for title, link, pub, src in _parse_rss(url):
+        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:6m") + "&hl=en-US&gl=US&ceid=US:en"
+        for title, link, pub, src, desc in _parse_rss(url):
             if link in seen:
                 continue
-            # Require at least a loose CMMC/cyber-compliance signal in the title
-            if not CMMC_RE.search(title):
+            # Match on title OR description
+            text = title + " " + desc
+            if not CMMC_RE.search(text):
                 continue
             seen.add(link)
             items.append({"id": iid("cmmc", link), "kind": "cmmc",
                 "entity": "", "title": title, "agency": src or "",
                 "date": _parse_date(pub), "vehicles": [], "url": link})
+
+    print(f"  cmmc: {len(items)} articles")
     return items
 
 if __name__ == "__main__":
