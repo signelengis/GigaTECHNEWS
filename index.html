@@ -26,8 +26,9 @@ a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 
 /* ===== HEADER ===== */
-header{padding:28px 0 0;position:relative}
-.hdr-row{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+header{padding:28px 0 0}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.hdr-row{display:flex;align-items:center;gap:16px}
 .logo{height:38px;filter:brightness(0) invert(1) drop-shadow(2px 0 0 var(--mg)) drop-shadow(-2px 0 0 var(--cy)) drop-shadow(0 0 8px rgba(var(--grid-tint),.5));animation:glitch 7s infinite steps(1)}
 .wm{font:700 30px/1 "Chakra Petch",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:2px 0 var(--mg),-2px 0 var(--cy),0 0 10px rgba(var(--grid-tint),.5);animation:glitch 7s infinite steps(1)}
 .wm b{color:var(--cy)}
@@ -35,8 +36,8 @@ header{padding:28px 0 0;position:relative}
 .zetta{font:500 20px/1 "Chakra Petch",sans-serif;color:var(--dim);margin-left:-6px;opacity:.6}
 @keyframes glitch{0%,93%,100%{transform:none}94%{transform:translateX(-3px)}96%{transform:translateX(4px) skewX(-4deg)}98%{transform:translateX(-2px)}}
 
-/* Theme picker — top right corner */
-.theme-pick{position:absolute;top:28px;right:0;display:flex;align-items:center;gap:5px}
+/* Theme picker — right side of header row */
+.theme-pick{display:flex;align-items:center;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .theme-pick button{font:500 11px "Chakra Petch",sans-serif;padding:3px 9px;text-transform:uppercase;letter-spacing:.04em;background:var(--panel);border:1px solid var(--edge);color:var(--dim);cursor:pointer;transition:all .15s}
 .theme-pick button:hover{border-color:var(--cy);color:var(--tx)}
 .theme-pick button[aria-pressed=true]{background:var(--cy);color:var(--void);border-color:var(--cy)}
@@ -98,7 +99,7 @@ footer b{color:var(--tx);font-weight:500}
 /* ===== RESPONSIVE ===== */
 @media(max-width:620px){
  .item{grid-template-columns:1fr}.meta{grid-column:1}.amt{text-align:left}
- .theme-pick{position:static;margin-bottom:12px;flex-wrap:wrap}
+ .theme-pick{flex-basis:100%;justify-content:flex-start}
  .hdr-row{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.logo,.wm{animation:none}}
@@ -106,11 +107,13 @@ footer b{color:var(--tx);font-weight:500}
 </head>
 <body>
 <header class="wrap">
- <div class="theme-pick" id="themes"></div>
- <div class="hdr-row">
-  <img class="logo" src="https://www.gigatech.net/assets/images/GT-Word-Logo.png" alt="GigaTECH" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-  <span class="wm" hidden>GIGA<b>TECH</b></span>
-  <span class="zetta">// ZETTA</span>
+ <div class="hdr-top">
+  <div class="hdr-row">
+   <img class="logo" src="https://www.gigatech.net/assets/images/GT-Word-Logo.png" alt="GigaTECH" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+   <span class="wm" hidden>GIGA<b>TECH</b></span>
+   <span class="zetta">// ZETTA</span>
+  </div>
+  <div class="theme-pick" id="themes"></div>
  </div>
  <p class="sub">Contract awards, subawards &amp; industry news · T4NG · T4NG2 · OASIS+ · FAA eFAST · GSA MAS · CMMC&nbsp; <span id="upd"></span></p>
  <div class="stats">
