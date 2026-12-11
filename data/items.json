@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:23:44.501908+00:00",
+ "updated": "2026-12-11T18:51:48.819933+00:00",
  "items": [
   {
    "id": "8845d35e392e",
@@ -28,6 +28,17 @@
    "first_seen": "2026-12-10"
   },
   {
+   "id": "22852f45dc21",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Senators press Davies on cyber staffing, spending amid AI concerns",
+   "agency": "Federal News Network",
+   "date": "2026-12-10",
+   "vehicles": [],
+   "url": "https://federalnewsnetwork.com/cybersecurity/2026/12/senators-press-davies-on-cyber-staffing-spending-amid-ai-concerns/",
+   "first_seen": "2026-12-11"
+  },
+  {
    "id": "585f37504929",
    "kind": "cmmc",
    "entity": "",
@@ -36,6 +47,17 @@
    "date": "2026-12-09",
    "vehicles": [],
    "url": "https://www.washingtontechnology.com/companies/2026/12/cyber-auditor-sues-pentagon-over-pause-cmmc-audit-requirements/417659/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "03d36bbea5df",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Cyber auditor sues Pentagon over pause on CMMC audit requirements",
+   "agency": "Nextgov/FCW",
+   "date": "2026-12-09",
+   "vehicles": [],
+   "url": "https://www.nextgov.com/cybersecurity/2026/12/cyber-auditor-sues-pentagon-over-pause-cmmc-audit-requirements/417657/",
    "first_seen": "2026-12-11"
   },
   {
@@ -87,6 +109,17 @@
    "vehicles": [],
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR1dMMi1WVFl6dWE2ejJxWnBVT0czWEsyWFpzZFRJZmNKQVdFQ1BlRlMwUGV0aFZRaEMxRGpuWGpRZVd2X2pzUmowV0VTZ0VaUERFLWE4MUlnOVpZWThVNnJBQ2VfZ0prR2V6cVNmbnNkYjdyVGhoMnNENURQWTYtRlg1QXQ4QlhfNjZ1S0pB?oc=5",
    "first_seen": "2026-12-10"
+  },
+  {
+   "id": "bff1b96e1684",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "The FedRAMP High Supply Crisis Is a Federal Security Problem \u2013 Not a Procurement Footnote",
+   "agency": "MeriTalk",
+   "date": "2026-03-24",
+   "vehicles": [],
+   "url": "https://www.meritalk.com/the-fedramp-high-supply-crisis-is-a-federal-security-problem-not-a-procurement-footnote/",
+   "first_seen": "2026-12-11"
   },
   {
    "id": "db03440436af",
@@ -176,6 +209,28 @@
    ],
    "url": "https://www.usaspending.gov/award/CONT_IDV_36C10B24D0019_3600",
    "first_seen": "2026-12-10"
+  },
+  {
+   "id": "211ee5bd0441",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "Launching a New Era of Government Cloud Security",
+   "agency": "MeriTalk",
+   "date": "2023-01-17",
+   "vehicles": [],
+   "url": "https://www.meritalk.com/launching-a-new-era-of-government-cloud-security/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "b370eec60df4",
+   "kind": "cmmc",
+   "entity": "",
+   "title": "The Evolution of Government Tech Procurement Under CMMC 2.0",
+   "agency": "MeriTalk",
+   "date": "2022-06-29",
+   "vehicles": [],
+   "url": "https://www.meritalk.com/the-evolution-of-government-tech-procurement-under-cmmc-2-0/",
+   "first_seen": "2026-12-11"
   },
   {
    "id": "32b80f3ffb8c",
